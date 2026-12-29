@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
+
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      body {
+        background-color: #2b332b;
+        color: #dbc2a6;
+      }
+      .report-hero {
+        margin-top: 5rem;
+        padding: 3.5rem 0 2rem 0;
+        text-align: center;
+      }
+      .report-hero h1 {
+        font-weight: bold;
+        font-size: 2.3rem;
+        color: #dbc2a6;
+        line-height: 1.3;
+      }
+      .report-hero .badge {
+        background-color: #99744a;
+        color: #2b332b;
+        font-size: 0.9rem;
+        padding: 8px 16px;
+        border-radius: 20px;
+        margin-bottom: 15px;
+        font-weight: bold;
+      }
+      .report-hero p {
+        color: #aeb4a2;
+        margin-top: 10px;
+      }
+      .breadcrumb-laprak7 {
+        display: inline-flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        background-color: rgba(65, 74, 55, 0.7);
+        border: 1px solid #99744a;
+        border-radius: 25px;
+        padding: 6px 18px;
+        margin-bottom: 1.5rem;
+        font-size: 0.9rem;
+        color: #aeb4a2;
+      }
+      .breadcrumb-laprak7 a {
+        color: #dbc2a6;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .breadcrumb-laprak7 a:hover {
+        color: #99744a;
+        text-decoration: underline;
+      }
+      .content-wrapper {
+        max-width: 960px;
+        margin: 0 auto;
+        padding-bottom: 5rem;
+      }
+      .btn-laporan {
+        background-color: transparent;
+        color: #dbc2a6;
+        font-weight: bold;
+        border: 2px solid #99744a;
+        padding: 9px 22px;
+        border-radius: 25px;
+        transition: 0.3s;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin: 6px;
+      }
+      .btn-laporan:hover {
+        background-color: #99744a;
+        color: #2b332b;
+      }
+      .step-card {
+        background-color: #414a37;
+        border: 1px solid #99744a;
+        border-radius: 12px;
+        padding: 28px;
+        margin-bottom: 28px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      }
+      .step-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 18px;
+        border-bottom: 1px solid rgba(219, 194, 166, 0.2);
+        padding-bottom: 14px;
+      }
+      .step-number {
+        background-color: #99744a;
+        color: #2b332b;
+        min-width: 44px;
+        height: 36px;
+        padding: 0 10px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 20px;
+        font-weight: bold;
+        font-size: 0.95rem;
+        margin-right: 14px;
+      }
+      .step-title {
+        font-size: 1.25rem;
+        font-weight: bold;
+        color: #dbc2a6;
+        margin: 0;
+      }
+      .step-body {
+        color: #e0d5c1;
+        line-height: 1.75;
+      }
+      .step-body p {
+        margin-bottom: 14px;
+        text-align: justify;
+      }
+      .step-body ul, .step-body ol {
+        margin-bottom: 16px;
+        padding-left: 1.3rem;
+      }
+      .step-body li {
+        margin-bottom: 6px;
+      }
+      .step-body code {
+        background-color: rgba(43, 51, 43, 0.75);
+        color: #dbc2a6;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.9em;
+      }
+      .section-title {
+        font-weight: bold;
+        color: #dbc2a6;
+        margin-top: 42px;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #99744a;
+        padding-bottom: 10px;
+        font-size: 1.65rem;
+      }
+      .sub-section-title {
+        color: #dbc2a6;
+        font-weight: 700;
+        font-size: 1.15rem;
+        margin: 22px 0 12px 0;
+      }
+      .badge-bonus {
+        background-color: #99744a;
+        color: #2b332b;
+        font-size: 0.75rem;
+        padding: 4px 10px;
+        border-radius: 14px;
+        margin-left: 8px;
+        vertical-align: middle;
+        text-transform: uppercase;
+        font-weight: 700;
+      }
+      .req-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        gap: 10px;
+        margin-top: 18px;
+        text-align: left;
+      }
+      .req-item {
+        background-color: rgba(65, 74, 55, 0.85);
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        border-left: 3px solid #99744a;
+        color: #e0d5c1;
+      }
+      .req-item strong {
+        color: #dbc2a6;
+        display: block;
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .code-block-laprak7 {
+        background-color: #2b332b;
+        color: #e0d5c1;
+        border: 1px solid #99744a;
+        border-radius: 8px;
+        padding: 16px;
+        overflow-x: auto;
+        font-family: Consolas, 'Courier New', monospace;
+        font-size: 0.88rem;
+        line-height: 1.55;
+        margin: 14px 0;
+        text-align: left;
+      }
+      .laprak7-figure {
+        margin: 14px 0;
+        text-align: center;
+      }
+      .laprak7-figure img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        border: 2px solid #2b332b;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      }
+      .laprak7-figure.mobile-shot img {
+        max-width: 280px;
+        width: 100%;
+      }
+      .laprak7-figure figcaption {
+        margin-top: 8px;
+        font-size: 0.86rem;
+        font-style: italic;
+        color: #aeb4a2;
+      }
+      .table-laprak7 {
+        width: 100%;
+        color: #e0d5c1;
+        border-color: #99744a;
+        margin-top: 12px;
+      }
+      .table-laprak7 thead th {
+        background-color: #2b332b;
+        color: #dbc2a6;
+        border-color: #99744a;
+        font-weight: 700;
+      }
+      .table-laprak7 tbody td {
+        background-color: rgba(43, 51, 43, 0.45);
+        border-color: rgba(153, 116, 74, 0.45);
+        vertical-align: middle;
+      }
+      .badge-pass {
+        background-color: #2f6f4e;
+        color: #fff;
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        display: inline-block;
+      }
+      .badge-partial {
+        background-color: #99744a;
+        color: #2b332b;
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        display: inline-block;
+      }
+      .callout-box {
+        background-color: rgba(43, 51, 43, 0.65);
+        border-left: 4px solid #99744a;
+        border-radius: 6px;
+        padding: 14px 18px;
+        margin: 16px 0;
+        color: #e0d5c1;
+      }
+      .formula-box {
+        background-color: #2b332b;
+        border: 1px solid #99744a;
+        border-radius: 8px;
+        padding: 14px 18px;
+        margin: 12px 0;
+        color: #dbc2a6;
+        font-family: Consolas, 'Courier New', monospace;
+        font-size: 0.92rem;
+      }
+      .source-link-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 10px;
+        margin-top: 16px;
+      }
+      .source-file-link {
+        background-color: rgba(43, 51, 43, 0.7);
+        border: 1px solid #99744a;
+        border-radius: 8px;
+        padding: 10px 14px;
+        color: #dbc2a6;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.88rem;
+        transition: 0.2s;
+      }
+      .source-file-link:hover {
+        background-color: #99744a;
+        color: #2b332b;
+      }
+      @media (max-width: 768px) {
+        .report-hero h1 {
+          font-size: 1.7rem;
+        }
+        .step-card {
+          padding: 20px 16px;
+        }
+        .btn-laporan {
+          width: 100%;
+          margin: 6px 0;
+        }
+      }
+    </style>
+    <title>Laporan Praktikum 7 - Aplikasi Mobile - Portfolio Regi</title>
+  </head>
+
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar fixed-top navbar-expand-lg navbar-dark bg-dark shadow">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">Regi Heksa</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link px-lg-4" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-lg-4" href="about.html">About Me</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-lg-4" href="portofolio.html">Portfolio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active px-lg-4" aria-current="page" href="report.html">Report</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-lg-4" href="contact.html">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <!-- End Navbar -->
+
+    <!-- Hero Section -->
+    <section class="report-hero container">
+      <div>
+        <nav aria-label="breadcrumb" class="breadcrumb-laprak7">
+          <a href="report.html">Report</a>
+          <span>&gt;</span>
+          <span>Praktikum Aplikasi Mobile</span>
+          <span>&gt;</span>
+          <strong>Praktikum 7</strong>
+        </nav>
+      </div>
+      <div>
+        <span class="badge">Modul Praktikum 7 &bull; DIF61145 &bull; Branch: praktikum7</span>
+      </div>
+      <h1>Laporan Praktikum 7 — List, Grid, Gambar, dan Asset pada ResepKu</h1>
+      <p><i class="bi bi-person me-1"></i> Regi Heksa Ananda (2411533004)</p>
+
+      <div class="mt-3 d-flex justify-content-center flex-wrap">
+        <a href="report.html" class="btn-laporan">
+          <i class="bi bi-arrow-left"></i> Kembali ke Report
+        </a>
+        <a href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/tree/praktikum7" target="_blank" rel="noopener noreferrer" class="btn-laporan">
+          <i class="bi bi-github"></i> Source Code (Branch praktikum7)
+        </a>
+      </div>
+
+      <!-- Metadata Identitas Akademik -->
+      <div class="req-grid mt-4" style="max-width: 960px; margin-left: auto; margin-right: auto;">
+        <div class="req-item"><strong>Mata Kuliah</strong>Praktikum Aplikasi Mobile</div>
+        <div class="req-item"><strong>Kode Mata Kuliah</strong>DIF61145</div>
+        <div class="req-item"><strong>Modul &amp; Materi</strong>Praktikum 7 — List, Grid, Images, dan Assets</div>
+        <div class="req-item"><strong>Departemen / Fakultas</strong>Informatika / Fakultas Teknologi Informasi</div>
+        <div class="req-item"><strong>Universitas</strong>Universitas Andalas</div>
+        <div class="req-item"><strong>Mahasiswa</strong>Regi Heksa Ananda (2411533004)</div>
+      </div>
+    </section>
+
+    <!-- Content Area -->
+    <main class="container content-wrapper">
+
+      <!-- A. PENDAHULUAN -->
+      <h2 class="section-title">A. Pendahuluan</h2>
+      <div class="step-card">
+        <div class="step-body">
+          <p>
+            Modul Praktikum 7 melanjutkan pengembangan aplikasi <strong>ResepKu</strong> dari Modul 6. Pada modul ini fokus utama diarahkan pada penggunaan asset gambar lokal dan <em>custom font</em> (<code>Poppins</code>), pemuatan foto resep dari internet menggunakan <code>Image.network</code> dengan penanganan <em>loading state</em> dan <em>error state</em>, penyajian daftar resep menggunakan <code>ListView.builder</code> dan <code>GridView.builder</code>, serta pergantian mode tampilan <em>list/grid</em> dengan state lokal tanpa mengganggu state favorit pada <code>Provider</code>.
+          </p>
+          <p>
+            Tujuan akhirnya adalah menghadirkan aplikasi katalog resep yang tampil menarik dan ringan (melalui optimasi <code>cacheWidth</code>) sekaligus tetap andal menampilkan placeholder ketika koneksi internet terputus atau URL gambar gagal dimuat. Seluruh implementasi Modul 7 disimpan pada branch <code>praktikum7</code> di repository GitHub ResepKu.
+          </p>
+        </div>
+      </div>
+
+      <!-- B. TUJUAN PRAKTIKUM -->
+      <h2 class="section-title">B. Tujuan Praktikum</h2>
+      <div class="step-card">
+        <div class="step-body">
+          <p>Setelah menyelesaikan Modul Praktikum 7, mahasiswa mampu:</p>
+          <ol class="mb-0">
+            <li>Mendaftarkan asset gambar dan custom font pada <code>pubspec.yaml</code>, kemudian menggunakannya melalui <code>Image.asset</code> dan <code>ThemeData</code>.</li>
+            <li>Menampilkan gambar dari internet melalui <code>Image.network</code> disertai <em>loading state</em> dan <em>error state</em>.</li>
+            <li>Menampilkan data menggunakan <code>ListView.builder</code> dan <code>GridView.builder</code>.</li>
+            <li>Mengganti tampilan list dan grid menggunakan state lokal (<code>setState()</code>) tanpa mengganggu state favorit pada <code>Provider</code>.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- C. TOOLS DAN ENVIRONMENT -->
+      <h2 class="section-title">C. Tools dan Environment</h2>
+      <div class="step-card">
+        <div class="step-body">
+          <p>Perangkat dan environment pengembangan yang digunakan pada Modul 7:</p>
+          <ul>
+            <li><strong>Flutter SDK:</strong> <code>3.47.2</code> (channel stable, memenuhi syarat <code>cached_network_image</code> versi 4 &ge; Flutter 3.44).</li>
+            <li><strong>Dart SDK:</strong> <code>3.13.2</code> dengan DevTools <code>2.60.0</code>.</li>
+            <li><strong>Code Editor:</strong> Visual Studio Code dengan ekstensi Flutter &amp; Dart.</li>
+            <li><strong>Target Eksekusi:</strong> Modul menyarankan Android Emulator / HP Android agar pemuatan gambar jaringan bebas kendala CORS. <em>Catatan lingkungan lokal:</em> build/emulator Android lokal terkendala perbedaan versi NDK (terpasang <code>30.0.16248370</code> sedangkan Flutter meminta <code>28.2.13676358</code>), sehingga pengujian otomatis dilakukan melalui <code>flutter test</code> (<code>verify_modul7_test.dart</code>), dan screenshot aplikasi berjalan diambil dari build <strong>Flutter Web + Chrome headless</strong> (viewport <code>412&times;892</code>; <code>412&times;600</code> untuk simulasi collapse <code>SliverAppBar</code>) dengan foto asli dari <code>cdn.dummyjson.com</code> yang mengizinkan <code>access-control-allow-origin: *</code>.</li>
+            <li><strong>Dependencies:</strong> <code>provider: ^6.1.6</code> dan <code>cached_network_image: ^4.1.2</code> (untuk Latihan 3 bonus).</li>
+            <li><strong>Version Control:</strong> Git dan GitHub pada branch <code>praktikum7</code>.</li>
+          </ul>
+
+          <div class="row g-3 mt-2">
+            <div class="col-md-6">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/persiapan/01_01_flutter_version.png" alt="Output flutter --version menampilkan Flutter 3.47.2 dan Dart 3.13.2" />
+                <figcaption>Output <code>flutter --version</code> (Flutter 3.47.2, Dart 3.13.2).</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/persiapan/01_02_flutter_doctor.png" alt="Output flutter doctor memeriksa kelengkapan toolchain" />
+                <figcaption>Pemeriksaan toolchain menggunakan <code>flutter doctor</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/persiapan/01_03_project_structure.png" alt="Struktur folder assets/, lib/, dan docs/ proyek ResepKu" />
+                <figcaption>Struktur direktori akhir <code>assets/</code>, <code>lib/</code>, dan <code>docs/</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/persiapan/01_04_git_branch.png" alt="Branch aktif praktikum7 dan riwayat commit Git" />
+                <figcaption>Branch aktif <code>praktikum7</code> dan riwayat commit praktikum.</figcaption>
+              </figure>
+            </div>
+            <div class="col-12">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/persiapan/01_05_pubspec_dependencies.png" alt="Dependencies provider dan cached_network_image pada pubspec.yaml" />
+                <figcaption>Daftar <code>dependencies</code> pada <code>pubspec.yaml</code> (<code>provider</code> dan <code>cached_network_image</code>).</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- D. STRUKTUR PROJECT -->
+      <h2 class="section-title">D. Struktur Project (Branch <code>praktikum7</code>)</h2>
+      <div class="step-card">
+        <div class="step-body">
+          <p>Struktur aktual file dan folder utama pada branch <code>praktikum7</code> (tanda <code>*</code> menandai berkas baru atau yang diubah pada Modul 7):</p>
+          <pre class="code-block-laprak7">2411533004_KelasB_AppMob_ResepKu/  (branch: praktikum7)
+├── assets/ *
+│   ├── images/
+│   │   ├── logo.png
+│   │   └── placeholder.png
+│   └── fonts/
+│       ├── OFL.txt
+│       ├── Poppins-Regular.ttf
+│       ├── Poppins-Medium.ttf
+│       └── Poppins-Bold.ttf
+├── docs/ *
+│   ├── analisis-praktikum.md
+│   ├── analisis-modul7.md *
+│   ├── hasil-pengujian-modul7.md *
+│   └── perhitungan-grid-modul7.md *
+├── lib/
+│   ├── main.dart *
+│   ├── data/
+│   │   └── dummy_recipes.dart
+│   ├── models/
+│   │   └── recipe.dart
+│   ├── providers/
+│   │   ├── favorite_provider.dart
+│   │   └── theme_provider.dart
+│   ├── pages/
+│   │   ├── home_page.dart *
+│   │   ├── detail_page.dart *
+│   │   ├── favorite_page.dart *
+│   │   └── settings_page.dart
+│   └── widgets/
+│       ├── recipe_image.dart *       (baru)
+│       ├── recipe_grid_card.dart *   (baru)
+│       ├── recipe_tile.dart *
+│       ├── favorite_badge_button.dart
+│       └── identity_footer.dart
+└── pubspec.yaml *</pre>
+          <ul>
+            <li><strong><code>assets/images/</code>:</strong> Menyimpan gambar lokal <code>logo.png</code> dan <code>placeholder.png</code> yang ikut ter-bundle di aplikasi.</li>
+            <li><strong><code>assets/fonts/</code>:</strong> Menyimpan file font <code>Poppins</code> (Regular 400, Medium 500, Bold 700) beserta lisensi <code>OFL.txt</code>.</li>
+            <li><strong><code>models/</code> &amp; <code>data/</code>:</strong> Model <code>Recipe</code> dan 6 data dummy resep dari DummyJSON (dipertahankan dari Modul 6).</li>
+            <li><strong><code>providers/</code>:</strong> State global <code>FavoriteProvider</code> dan <code>ThemeProvider</code> dari Modul 6.</li>
+            <li><strong><code>pages/</code>:</strong> Halaman <code>HomePage</code> (toggle list/grid &amp; filter cuisine), <code>DetailPage</code> (foto besar / <code>SliverAppBar</code>), <code>FavoritePage</code> (<code>ListView.separated</code> &amp; <code>Dismissible</code>), dan <code>SettingsPage</code>.</li>
+            <li><strong><code>widgets/</code>:</strong> Widget baru <code>RecipeImage</code> dan <code>RecipeGridCard</code>, serta pembaruan thumbnail pada <code>RecipeTile</code>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- E. BAGIAN A — ASSET GAMBAR DAN CUSTOM FONT -->
+      <h2 class="section-title">E. Bagian A — Asset Gambar dan Custom Font</h2>
+
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">A.1–A.2</div>
+          <h3 class="step-title">Folder Assets &amp; Registrasi pada <code>pubspec.yaml</code></h3>
+        </div>
+        <div class="step-body">
+          <p>
+            Folder <code>assets/images/</code> dan <code>assets/fonts/</code> dibuat sejajar dengan folder <code>lib/</code>. Ke dalamnya disalin <code>logo.png</code>, <code>placeholder.png</code>, serta tiga varian font <code>Poppins</code> (Regular, Medium, Bold). Seluruh aset didaftarkan pada bagian <code>flutter:</code> di <code>pubspec.yaml</code> dengan indentasi YAML 2 spasi; tanda <code>/</code> di akhir <code>assets/images/</code> mendaftarkan seluruh file dalam folder tersebut sekaligus, sementara font <code>Poppins</code> memetakan <code>weight: 500</code> dan <code>weight: 700</code> (tanpa <code>weight</code> dianggap <code>400</code>).
+          </p>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_a/02_01_assets_structure.png" alt="Struktur folder assets/images dan assets/fonts" />
+                <figcaption>Struktur folder <code>assets/images/</code> dan <code>assets/fonts/</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_a/02_02_assets_images.png" alt="Preview file asli logo.png dan placeholder.png" />
+                <figcaption>Pratinjau file asli <code>logo.png</code> dan <code>placeholder.png</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_a/02_03_assets_fonts.png" alt="Preview tiga varian font Poppins Regular, Medium, dan Bold" />
+                <figcaption>Tiga varian file font <code>Poppins</code> (400, 500, 700).</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_a/02_04_pubspec_assets_fonts.png" alt="Konfigurasi assets/images dan family Poppins di pubspec.yaml" />
+                <figcaption>Registrasi <code>assets</code> dan <code>fonts</code> pada <code>pubspec.yaml</code>.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">A.3–A.5</div>
+          <h3 class="step-title">ThemeData Poppins, Logo AppBar &amp; Checkpoint 1</h3>
+        </div>
+        <div class="step-body">
+          <p>
+            Pada <code>lib/main.dart</code>, properti <code>fontFamily: 'Poppins'</code> ditambahkan baik pada <code>theme</code> maupun <code>darkTheme</code> (dengan tetap mempertahankan <code>IdentityFooter</code> di parameter <code>builder</code>). Pada <code>lib/pages/home_page.dart</code>, judul <code>AppBar</code> diubah menjadi <code>Row</code> yang menampilkan <code>Image.asset('assets/images/logo.png', height: 32)</code>, jarak <code>SizedBox(width: 8)</code>, dan teks <code>ResepKu</code>.
+          </p>
+          <div class="row g-3 align-items-center">
+            <div class="col-md-7">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_a/02_05_theme_poppins.png" alt="Penerapan fontFamily Poppins di ThemeData dan darkTheme" />
+                <figcaption>Penerapan <code>fontFamily: 'Poppins'</code> pada <code>theme</code> dan <code>darkTheme</code> di <code>lib/main.dart</code>.</figcaption>
+              </figure>
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_a/02_06_home_appbar_logo.png" alt="Kode logo ResepKu menggunakan Image.asset di AppBar" />
+                <figcaption>Penambahan logo <code>Image.asset</code> di <code>AppBar</code> <code>HomePage</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-5">
+              <figure class="laprak7-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_a/02_07_checkpoint1_home.png" alt="Checkpoint 1: HomePage dengan logo, font Poppins, dan footer identitas" />
+                <figcaption><strong>Checkpoint 1:</strong> Logo tampil di AppBar, seluruh teks memakai font Poppins, dan footer identitas terlihat.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- F. BAGIAN B — LISTVIEW.BUILDER DAN FOTO RESEP -->
+      <h2 class="section-title">F. Bagian B — ListView.builder dan Foto Resep</h2>
+
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">B.1</div>
+          <h3 class="step-title">Membuat Widget Modular <code>RecipeImage</code></h3>
+        </div>
+        <div class="step-body">
+          <p>
+            Karena foto resep digunakan di beberapa tempat (list, grid, dan halaman detail), logika pemuatan gambar internet disatukan ke dalam widget <code>RecipeImage</code> (<code>lib/widgets/recipe_image.dart</code>). Widget ini membungkus <code>Image.network</code> dengan <code>fit: BoxFit.cover</code>, parameter opsional <code>cacheWidth</code> untuk menghemat memori decode, <code>loadingBuilder</code> (mengembalikan <code>ColoredBox</code> + ikon <code>Icons.restaurant_menu</code> selama diunduh, serta <code>child</code> saat <code>loadingProgress == null</code>), dan <code>errorBuilder</code> (menampilkan fallback lokal <code>assets/images/placeholder.png</code> saat gagal muat).
+          </p>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_b/03_01_recipe_image_network.png" alt="Implementasi Image.network dan BoxFit.cover pada RecipeImage" />
+                <figcaption>Konfigurasi <code>Image.network</code> dan <code>BoxFit.cover</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_b/03_02_recipe_image_loading.png" alt="Implementasi loadingBuilder pada RecipeImage" />
+                <figcaption>Penanganan <em>loading state</em> lewat <code>loadingBuilder</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_b/03_03_recipe_image_error.png" alt="Implementasi errorBuilder dengan fallback placeholder.png" />
+                <figcaption>Penanganan <em>error state</em> lewat <code>errorBuilder</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_b/03_04_recipe_image_cachewidth.png" alt="Parameter cacheWidth pada widget RecipeImage" />
+                <figcaption>Parameter opsional <code>cacheWidth</code> untuk optimasi decode memori.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">B.2–B.3</div>
+          <h3 class="step-title">Thumbnail <code>RecipeTile</code> &amp; <code>ListView.builder</code> di <code>HomePage</code></h3>
+        </div>
+        <div class="step-body">
+          <p>
+            Pada <code>lib/widgets/recipe_tile.dart</code>, elemen <code>leading</code> yang sebelumnya berupa <code>CircleAvatar</code> diganti dengan thumbnail foto berukuran <code>56 &times; 56</code> bersudut membulat (<code>ClipRRect</code> dengan <code>BorderRadius.circular(8)</code>) memakai <code>RecipeImage(url: recipe.image, cacheWidth: 168)</code>. Nilai <code>cacheWidth: 168</code> berasal dari <code>56 dp &times; 3</code> (kepadatan layar umum <code>devicePixelRatio 3&times;</code>). Integrasi <code>FavoriteProvider</code> dari Modul 6 tetap dipertahankan melalui <code>context.watch</code> dan <code>context.read</code>.
+          </p>
+          <p>
+            Sementara itu, <code>body</code> pada <code>HomePage</code> diubah menjadi <code>ListView.builder</code> dengan <code>itemCount</code> dan <code>itemBuilder</code> yang membangun <code>RecipeTile</code> secara <em>lazy</em> berdasarkan <code>index</code>.
+          </p>
+          <div class="row g-3 align-items-center">
+            <div class="col-md-7">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_b/03_05_recipe_tile_thumbnail.png" alt="Thumbnail 56x56 rounded cacheWidth 168 pada RecipeTile" />
+                <figcaption>Integrasi <code>RecipeImage(cacheWidth: 168)</code> pada <code>RecipeTile</code>.</figcaption>
+              </figure>
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_b/03_06_home_listview_builder.png" alt="Implementasi ListView.builder pada HomePage" />
+                <figcaption>Penggunaan <code>ListView.builder</code> di <code>HomePage</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-5">
+              <figure class="laprak7-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_b/03_07_home_thumbnail_result.png" alt="HomePage menampilkan thumbnail foto asli resep dari cdn.dummyjson.com" />
+                <figcaption><code>HomePage</code> dengan thumbnail foto asli resep dari <code>cdn.dummyjson.com</code>.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">B.4–B.5</div>
+          <h3 class="step-title">Loading State, Error State &amp; Checkpoint 2</h3>
+        </div>
+        <div class="step-body">
+          <p>
+            <strong>Loading state</strong> muncul selama foto masih diunduh sebelum data gambar selesai diterima, sedangkan <strong>error state</strong> aktif ketika URL salah atau koneksi terputus. Berkat <code>errorBuilder</code>, gambar gagal digantikan oleh <code>assets/images/placeholder.png</code> tanpa error merah. Pada pengujian lokal, kondisi error state diverifikasi dengan memblokir domain <code>cdn.dummyjson.com</code> via CDP serta widget test respons HTTP 400.
+          </p>
+          <div class="row g-3">
+            <div class="col-md-4">
+              <figure class="laprak7-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_b/03_08_loading_state_result.png" alt="Kondisi pra-gambar saat menunggu respons unduhan" />
+                <figcaption><em>Loading state:</em> kondisi menahan respons unduhan sebelum byte pertama diterima.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-4">
+              <figure class="laprak7-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_b/03_09_error_state_result.png" alt="Error state menampilkan assets/images/placeholder.png tanpa error merah" />
+                <figcaption><strong>Checkpoint 2 (Error State):</strong> <code>placeholder.png</code> tampil tanpa error merah.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-4">
+              <figure class="laprak7-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_b/03_10_checkpoint2_home.png" alt="Checkpoint 2: HomePage dengan thumbnail foto resep dan footer identitas" />
+                <figcaption><strong>Checkpoint 2 (Normal):</strong> Thumbnail foto resep dan footer identitas.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- G. BAGIAN C — GRIDVIEW DAN TOMBOL GANTI TAMPILAN -->
+      <h2 class="section-title">G. Bagian C — GridView dan Tombol Ganti Tampilan</h2>
+
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">C.1</div>
+          <h3 class="step-title">Membuat Kartu <code>RecipeGridCard</code></h3>
+        </div>
+        <div class="step-body">
+          <p>
+            Widget <code>RecipeGridCard</code> (<code>lib/widgets/recipe_grid_card.dart</code>) menyusun kartu resep dua kolom menggunakan <code>Card(clipBehavior: Clip.antiAlias)</code>, <code>InkWell</code> untuk navigasi dengan efek ripple ke <code>DetailPage</code>, <code>Expanded</code> + <code>Stack(fit: StackFit.expand)</code> yang meletakkan <code>RecipeImage(url: recipe.image, cacheWidth: 500)</code> di belakang tombol favorit <code>Positioned</code> di pojok kanan atas, serta informasi nama (<code>maxLines: 1</code>, <code>TextOverflow.ellipsis</code>), rating, dan waktu memasak di bagian bawah.
+          </p>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_c/04_01_recipe_grid_card_part1.png" alt="Struktur awal RecipeGridCard: Card, Clip.antiAlias, InkWell" />
+                <figcaption>Bagian 1 <code>RecipeGridCard</code>: <code>Card</code>, <code>InkWell</code>, dan <code>Provider</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_c/04_02_recipe_grid_card_part2.png" alt="Stack, Positioned tombol favorit, dan teks maxLines ellipsis" />
+                <figcaption>Bagian 2 <code>RecipeGridCard</code>: <code>Stack</code>, <code>Positioned</code>, dan <code>ellipsis</code>.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">C.2</div>
+          <h3 class="step-title"><code>HomePage</code> dengan Toggle List &amp; Grid</h3>
+        </div>
+        <div class="step-body">
+          <p>
+            <code>HomePage</code> diubah menjadi <code>StatefulWidget</code> untuk menyimpan state lokal <code>bool _isGrid = false;</code>. Karena mode tampilan hanya dibutuhkan oleh <code>HomePage</code>, pergantian antara <code>_buildList()</code> (<code>ListView.builder</code>) dan <code>_buildGrid()</code> (<code>GridView.builder</code>) cukup menggunakan <code>setState()</code>, sementara status favorit tetap terkelola secara global di <code>FavoriteProvider</code>. Tombol ikon di <code>AppBar</code> dilengkapi <code>tooltip</code> dinamis (<code>'Tampilan list'</code> / <code>'Tampilan grid'</code>).
+          </p>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_c/04_03_homepage_statefulwidget.png" alt="HomePage sebagai StatefulWidget dengan state _isGrid" />
+                <figcaption>State lokal <code>_isGrid</code> pada <code>_HomePageState</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_c/04_04_homepage_layout_toggle.png" alt="Tombol IconButton pergantian list dan grid di AppBar" />
+                <figcaption>Tombol toggle list/grid lengkap dengan <code>tooltip</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-4">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_c/04_05_build_list.png" alt="Method _buildList menggunakan ListView.builder" />
+                <figcaption>Method <code>_buildList()</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-4">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_c/04_06_build_grid.png" alt="Method _buildGrid menggunakan GridView.builder" />
+                <figcaption>Method <code>_buildGrid()</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-4">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_c/04_07_grid_delegate.png" alt="Konfigurasi SliverGridDelegateWithFixedCrossAxisCount" />
+                <figcaption>Konfigurasi <code>SliverGridDelegateWithFixedCrossAxisCount</code>.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">C.3</div>
+          <h3 class="step-title">Perhitungan Ukuran Kartu Grid (Lebar Layar 360 dp)</h3>
+        </div>
+        <div class="step-body">
+          <div class="table-responsive">
+            <table class="table table-bordered table-laprak7">
+              <thead>
+                <tr>
+                  <th>Komponen</th>
+                  <th class="text-end">Nilai</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Lebar layar</td><td class="text-end">360 dp</td></tr>
+                <tr><td>Padding kiri dan kanan (<code>EdgeInsets.all(8)</code>)</td><td class="text-end">8 dp (kiri) &amp; 8 dp (kanan)</td></tr>
+                <tr><td>Spacing antar kolom (<code>crossAxisSpacing</code>)</td><td class="text-end">8 dp</td></tr>
+                <tr><td>Jumlah kolom (<code>crossAxisCount</code>)</td><td class="text-end">2</td></tr>
+                <tr><td><strong>Lebar satu kartu</strong></td><td class="text-end"><strong>168 dp</strong></td></tr>
+                <tr><td>Aspect ratio (<code>childAspectRatio</code>)</td><td class="text-end">3 / 4 (0,75)</td></tr>
+                <tr><td><strong>Tinggi satu kartu</strong></td><td class="text-end"><strong>224 dp</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="formula-box">
+            Lebar area grid = 360 &minus; 8 &minus; 8 = 344 dp<br />
+            Lebar kartu &nbsp;&nbsp;&nbsp;&nbsp;= (344 &minus; 8) / 2 = 336 / 2 = <strong>168 dp</strong><br />
+            Tinggi kartu &nbsp;&nbsp;&nbsp;= 168 / 0,75 = 168 &times; (4 / 3) = <strong>224 dp</strong>
+          </div>
+
+          <figure class="laprak7-figure">
+            <img src="img/imglaprak/laprak_AppMob_7/bagian_c/04_08_grid_calculation.png" alt="Dokumentasi perhitungan ukuran kartu grid 168 x 224 dp" />
+            <figcaption>Dokumentasi perhitungan ukuran kartu grid dari <code>docs/perhitungan-grid-modul7.md</code>.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">C.4</div>
+          <h3 class="step-title">Hasil Tampilan List dan Grid</h3>
+        </div>
+        <div class="step-body">
+          <p>
+            Mode list menyajikan informasi resep memanjang dalam satu kolom (ringkas dibaca cepat), sedangkan mode grid dua kolom menonjolkan foto resep secara visual dengan rasio potret <code>3:4</code> dan ikon favorit di pojok atas kartu.
+          </p>
+          <div class="row g-3">
+            <div class="col-md-3 col-sm-6">
+              <figure class="laprak7-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_c/04_10_home_list_result.png" alt="HomePage mode list dengan thumbnail foto asli" />
+                <figcaption>Mode list (thumbnail foto).</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-3 col-sm-6">
+              <figure class="laprak7-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_c/04_09_home_grid_result.png" alt="HomePage mode grid dua kolom" />
+                <figcaption>Mode grid dua kolom.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-3 col-sm-6">
+              <figure class="laprak7-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_c/04_11_grid_favorite_result.png" alt="Mode grid dengan Margherita favorit dan badge 1" />
+                <figcaption>Grid dengan favorit &amp; badge <code>1</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-3 col-sm-6">
+              <figure class="laprak7-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_c/04_12_grid_toggle_button.png" alt="Ikon tombol berubah menjadi ikon list saat mode grid aktif" />
+                <figcaption>Ikon tombol berubah ke ikon list.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- H. BAGIAN D — FOTO DI HALAMAN DETAIL DAN PENGUJIAN -->
+      <h2 class="section-title">H. Bagian D — Foto di Halaman Detail dan Pengujian</h2>
+
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">D.1</div>
+          <h3 class="step-title">Foto Besar 16:9 pada <code>DetailPage</code></h3>
+        </div>
+        <div class="step-body">
+          <p>
+            Pada Bagian D (sebelum ditingkatkan ke <code>SliverAppBar</code> di Latihan 3 bonus), <code>DetailPage</code> menampilkan foto besar di bagian atas menggunakan <code>ClipRRect(borderRadius: BorderRadius.circular(16))</code> dan <code>AspectRatio(aspectRatio: 16 / 9)</code> yang membungkus <code>RecipeImage(url: recipe.image)</code>. Parameter <code>cacheWidth</code> <strong>tidak diisi</strong> pada halaman detail karena foto ditampilkan hampir selebar layar sehingga memerlukan resolusi penuh agar tetap tajam.
+          </p>
+          <div class="row g-3 align-items-center">
+            <div class="col-md-7">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_d/05_01_detail_page_recipe_image.png" alt="Import dan pemakaian RecipeImage di DetailPage" />
+                <figcaption>Import dan pemakaian <code>RecipeImage</code> pada <code>DetailPage</code>.</figcaption>
+              </figure>
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_d/05_02_detail_aspect_ratio.png" alt="ClipRRect dan AspectRatio 16:9 di DetailPage" />
+                <figcaption><code>ClipRRect</code> dan <code>AspectRatio(16 / 9)</code> tanpa <code>cacheWidth</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-5">
+              <figure class="laprak7-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_d/05_03_detail_large_image.png" alt="DetailPage menampilkan foto besar rasio 16:9" />
+                <figcaption>Tampilan <code>DetailPage</code> dengan foto besar <code>16:9</code>.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">D.2–D.3</div>
+          <h3 class="step-title">Tabel Enam Skenario Pengujian &amp; Checkpoint 3</h3>
+        </div>
+        <div class="step-body">
+          <div class="table-responsive">
+            <table class="table table-bordered table-laprak7">
+              <thead>
+                <tr>
+                  <th style="width: 48px;">No</th>
+                  <th>Skenario</th>
+                  <th>Hasil yang Diharapkan</th>
+                  <th>Hasil Aktual</th>
+                  <th style="width: 110px;">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="text-center">1</td>
+                  <td>Membuka aplikasi</td>
+                  <td>Logo, font Poppins, dan thumbnail muncul</td>
+                  <td>Logo AppBar, Poppins, dan 6 thumbnail foto tampil</td>
+                  <td class="text-center"><span class="badge-pass">Sesuai</span></td>
+                </tr>
+                <tr>
+                  <td class="text-center">2</td>
+                  <td>Menekan tombol grid</td>
+                  <td>Grid dua kolom muncul, ikon berubah ke list</td>
+                  <td>Grid 2 kolom tampil dan ikon berubah menjadi <code>Icons.view_list</code></td>
+                  <td class="text-center"><span class="badge-pass">Sesuai</span></td>
+                </tr>
+                <tr>
+                  <td class="text-center">3</td>
+                  <td>Memfavoritkan Margherita di grid</td>
+                  <td>Ikon merah dan badge bertambah</td>
+                  <td>Hati Margherita merah dan badge menampilkan <code>1</code></td>
+                  <td class="text-center"><span class="badge-pass">Sesuai</span></td>
+                </tr>
+                <tr>
+                  <td class="text-center">4</td>
+                  <td>Kembali ke list</td>
+                  <td>Status favorit tetap merah</td>
+                  <td>Hati Margherita tetap merah di <code>RecipeTile</code></td>
+                  <td class="text-center"><span class="badge-pass">Sesuai</span></td>
+                </tr>
+                <tr>
+                  <td class="text-center">5</td>
+                  <td>Menekan kartu Alfredo di grid</td>
+                  <td>Detail menampilkan foto besar</td>
+                  <td>Halaman detail Alfredo terbuka dengan foto besar di atas</td>
+                  <td class="text-center"><span class="badge-pass">Sesuai</span></td>
+                </tr>
+                <tr>
+                  <td class="text-center">6</td>
+                  <td>Mengaktifkan mode pesawat</td>
+                  <td>Placeholder muncul tanpa error merah</td>
+                  <td>Fallback <code>placeholder.png</code> terverifikasi lewat blokir domain CDP &amp; widget test HTTP 400; uji mode pesawat fisik Android belum dijalankan karena NDK <code>28.2.13676358</code> belum tersedia lokal</td>
+                  <td class="text-center"><span class="badge-partial">Sebagian</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="row g-3 mt-2">
+            <div class="col-md-4 col-sm-6">
+              <figure class="laprak7-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_d/05_04_scenario1_app_home.png" alt="Skenario 1: Logo, Poppins, dan thumbnail tampil" />
+                <figcaption>Skenario 1: Home awal.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-4 col-sm-6">
+              <figure class="laprak7-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_d/05_05_scenario2_grid_result.png" alt="Skenario 2: Grid dua kolom dan ikon tombol list" />
+                <figcaption>Skenario 2: Mode grid aktif.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-4 col-sm-6">
+              <figure class="laprak7-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_d/05_06_scenario3_grid_favorite.png" alt="Skenario 3: Margherita difavoritkan di grid, badge 1" />
+                <figcaption>Skenario 3: Favorit di grid (badge <code>1</code>).</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-4 col-sm-6">
+              <figure class="laprak7-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_d/05_07_scenario4_list_favorite.png" alt="Skenario 4: Kembali ke list, hati Margherita tetap merah" />
+                <figcaption>Skenario 4: Tetap merah di list.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-4 col-sm-6">
+              <figure class="laprak7-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_d/05_08_scenario5_detail_image.png" alt="Skenario 5: Detail Alfredo dengan foto besar" />
+                <figcaption>Skenario 5: Detail foto besar Alfredo.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-4 col-sm-6">
+              <figure class="laprak7-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_d/05_09_scenario6_offline_placeholder.png" alt="Skenario 6: Simulasi offline menampilkan placeholder tanpa error merah" />
+                <figcaption>Skenario 6: Offline placeholder.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak7-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_d/05_10_checkpoint3_grid.png" alt="Checkpoint 3: Home mode grid dengan minimal satu favorit dan footer" />
+                <figcaption><strong>Checkpoint 3 (Grid):</strong> Mode grid dengan favorit aktif dan footer.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak7-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_7/bagian_d/05_11_checkpoint3_detail.png" alt="Checkpoint 3: DetailPage dengan foto besar dan footer" />
+                <figcaption><strong>Checkpoint 3 (Detail):</strong> Foto besar pada halaman detail dan footer.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- I. LATIHAN 1 — FILTER CUISINE -->
+      <h2 class="section-title">I. Latihan 1 (Wajib) — Filter Cuisine</h2>
+      <div class="step-card">
+        <div class="step-body">
+          <p>
+            Pada <code>_HomePageState</code> ditambahkan state <code>String? _cuisine;</code> (nilai <code>null</code> berarti tampilkan semua). Daftar kategori cuisine diambil secara dinamis dengan <code>dummyRecipes.map((r) =&gt; r.cuisine).toSet()</code> sehingga tidak perlu ditulis manual. Di dalam <code>body: Column(...)</code> ditempatkan <code>SizedBox(height: 56)</code> berisi <code>ListView</code> horizontal yang merender <code>ChoiceChip</code> <strong>"Semua"</strong> beserta setiap cuisine unik, lalu diikuti <code>Expanded</code> berisi <code>_buildGrid(filtered)</code> atau <code>_buildList(filtered)</code> sehingga hasil filter konsisten di kedua mode tampilan.
+          </p>
+
+          <div class="row g-3 mt-2">
+            <div class="col-md-4">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/latihan_1/06_01_cuisine_state.png" alt="State String? _cuisine pada _HomePageState" />
+                <figcaption>State <code>String? _cuisine</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-4">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/latihan_1/06_02_cuisine_dynamic_data.png" alt="Pengambilan daftar cuisine dinamis dengan map dan toSet" />
+                <figcaption>Daftar cuisine dinamis (<code>map().toSet()</code>).</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-4">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/latihan_1/06_03_choicechip_implementation.png" alt="Implementasi ChoiceChip Semua dan cuisine" />
+                <figcaption>Implementasi <code>ChoiceChip</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/latihan_1/06_04_filter_layout.png" alt="Layout Column, SizedBox height 56, ListView horizontal, dan Expanded" />
+                <figcaption><code>SizedBox(height: 56)</code> + <code>Expanded</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/latihan_1/06_05_filter_list_grid.png" alt="Data hasil filter dikirim ke _buildList dan _buildGrid" />
+                <figcaption>Integrasi filter pada mode list &amp; grid.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-3 col-sm-6">
+              <figure class="laprak7-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_7/latihan_1/06_06_filter_all.png" alt="Semua 6 resep tampil saat chip Semua aktif" />
+                <figcaption>Chip <em>Semua</em> (6 resep).</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-3 col-sm-6">
+              <figure class="laprak7-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_7/latihan_1/06_07_filter_italian.png" alt="Filter Italian menampilkan 2 resep" />
+                <figcaption>Filter <em>Italian</em> (2 resep).</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-3 col-sm-6">
+              <figure class="laprak7-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_7/latihan_1/06_08_filter_grid.png" alt="Filter Italian tetap aktif di mode grid" />
+                <figcaption><em>Italian</em> pada mode grid.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-3 col-sm-6">
+              <figure class="laprak7-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_7/latihan_1/06_09_filter_list.png" alt="Filter Italian tetap aktif di mode list" />
+                <figcaption><em>Italian</em> pada mode list.</figcaption>
+              </figure>
+            </div>
+            <div class="col-12">
+              <figure class="laprak7-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_7/latihan_1/06_10_filter_reset.png" alt="Reset filter ke Semua menampilkan kembali seluruh 6 resep" />
+                <figcaption>Kembali ke <em>Semua</em> menampilkan seluruh 6 resep.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- J. LATIHAN 2 — HALAMAN FAVORIT YANG LEBIH RAPI -->
+      <h2 class="section-title">J. Latihan 2 (Wajib) — Halaman Favorit yang Lebih Rapi</h2>
+      <div class="step-card">
+        <div class="step-body">
+          <p>
+            <code>FavoritePage</code> (<code>lib/pages/favorite_page.dart</code>) diperbarui memakai <code>ListView.separated</code> dengan <code>Divider(height: 1)</code> di antara setiap item. Setiap baris menampilkan thumbnail <code>56 &times; 56</code> memakai <code>RecipeImage(cacheWidth: 168)</code> dan dibungkus <code>Dismissible</code> ber-key stabil <code>ValueKey(recipe.id)</code> (bukan index) agar dapat digeser ke kiri (<em>swipe-to-delete</em>). Saat item dihapus, <code>favorite.toggle(recipe)</code> memperbarui <code>FavoriteProvider</code> secara langsung (tanpa state favorit terpisah) lalu menampilkan <code>SnackBar</code> berisi nama resep yang dihapus. Tombol <strong>Hapus semua</strong> dengan <code>AlertDialog</code> dari Modul 6 tetap dipertahankan.
+          </p>
+
+          <div class="row g-3 mt-2">
+            <div class="col-md-4">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/latihan_2/07_01_favorite_listview_separated.png" alt="ListView.separated dan Divider pada FavoritePage" />
+                <figcaption><code>ListView.separated</code> + <code>Divider</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-4">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/latihan_2/07_02_favorite_recipe_image.png" alt="Thumbnail RecipeImage pada item FavoritePage" />
+                <figcaption>Thumbnail <code>RecipeImage</code> di tiap item.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-4">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/latihan_2/07_03_dismissible_implementation.png" alt="Implementasi Dismissible latar merah hapus" />
+                <figcaption><code>Dismissible</code> swipe-to-delete.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-4">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/latihan_2/07_04_dismissible_stable_key.png" alt="Penggunaan ValueKey recipe.id pada Dismissible" />
+                <figcaption>Key stabil <code>ValueKey(recipe.id)</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-4">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/latihan_2/07_05_dismissible_snackbar.png" alt="Integrasi SnackBar nama resep yang dihapus" />
+                <figcaption><code>SnackBar</code> konfirmasi hapus item.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-4">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/latihan_2/07_06_clear_all_preserved.png" alt="Fitur Hapus semua dengan AlertDialog dipertahankan" />
+                <figcaption>Tombol <code>Hapus semua</code> Modul 6 dipertahankan.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-3 col-sm-6">
+              <figure class="laprak7-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_7/latihan_2/07_07_favorite_page_result.png" alt="Daftar favorit dengan thumbnail dan Divider" />
+                <figcaption>Daftar favorit rapi.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-3 col-sm-6">
+              <figure class="laprak7-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_7/latihan_2/07_08_swipe_delete_result.png" alt="Geser kiri menampilkan latar merah hapus" />
+                <figcaption>Proses <em>swipe</em> kiri.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-3 col-sm-6">
+              <figure class="laprak7-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_7/latihan_2/07_09_snackbar_result.png" alt="SnackBar Classic Margherita Pizza dihapus dari favorit" />
+                <figcaption><code>SnackBar</code> hapus item.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-3 col-sm-6">
+              <figure class="laprak7-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_7/latihan_2/07_10_favorite_empty_state.png" alt="Empty state setelah seluruh favorit dihapus" />
+                <figcaption>Tampilan <em>empty state</em>.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- K. LATIHAN 3 BONUS — SLIVER APPBAR -->
+      <h2 class="section-title">K. Latihan 3 — Foto yang Mengecil Saat Di-scroll <span class="badge-bonus">Bonus • Selesai</span></h2>
+      <div class="step-card">
+        <div class="step-body">
+          <p>
+            Latihan bonus <strong>berhasil dikerjakan</strong> karena versi Flutter lokal (<code>3.47.2</code>) memenuhi syarat <code>cached_network_image</code> versi 4 (<code>&ge; 3.44</code>). Pada <code>lib/pages/detail_page.dart</code>, layout diubah menjadi <code>CustomScrollView</code> dengan <code>SliverAppBar(pinned: true, expandedHeight: 260)</code> yang memuat foto resep melalui <code>CachedNetworkImage</code> (beserta <code>placeholder</code>, <code>errorWidget</code> ke <code>placeholder.png</code>, dan gradien gelap agar judul terbaca) sebagai latar <code>FlexibleSpaceBar</code>. Bagian metadata, kartu porsi, total kalori, dan judul <em>Bahan</em> ditempatkan di <code>SliverToBoxAdapter</code>, sedangkan daftar bahan dirender dengan <code>SliverList.builder</code>.
+          </p>
+
+          <div class="row g-3 mt-2">
+            <div class="col-md-6">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/latihan_3/08_01_sliver_appbar_code.png" alt="Kode CustomScrollView dan SliverAppBar pinned expandedHeight 260" />
+                <figcaption><code>CustomScrollView</code> &amp; <code>SliverAppBar</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/latihan_3/08_02_flexible_spacebar_code.png" alt="Kode FlexibleSpaceBar dengan gradien dan judul" />
+                <figcaption><code>FlexibleSpaceBar</code> &amp; gradien background.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/latihan_3/08_03_sliver_list_code.png" alt="Kode SliverToBoxAdapter dan SliverList.builder daftar bahan" />
+                <figcaption><code>SliverToBoxAdapter</code> &amp; <code>SliverList.builder</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/latihan_3/08_04_cached_network_image_code.png" alt="Integrasi CachedNetworkImage dengan placeholder dan errorWidget" />
+                <figcaption>Integrasi <code>CachedNetworkImage</code> (disk caching).</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak7-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_7/latihan_3/08_05_sliver_appbar_result.png" alt="SliverAppBar dalam kondisi expanded 260 dp" />
+                <figcaption><code>SliverAppBar</code> saat kondisi awal (<em>expanded</em> 260 dp).</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak7-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_7/latihan_3/08_06_sliver_scroll_result.png" alt="SliverAppBar mengecil saat halaman di-scroll pada viewport 412x600" />
+                <figcaption><code>SliverAppBar</code> mengecil (<em>collapsed</em>) saat di-scroll (viewport <code>412&times;600</code>).</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- L. PERTANYAAN ANALISIS -->
+      <h2 class="section-title">L. Pertanyaan Analisis</h2>
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">1</div>
+          <h3 class="step-title">Mengapa Status Favorit Tetap Sama Saat Berpindah antara <code>RecipeGridCard</code> dan <code>RecipeTile</code>?</h3>
+        </div>
+        <div class="step-body">
+          <p>
+            Status favorit tetap konsisten meskipun tampilan berganti dari mode grid ke list karena baik <code>RecipeGridCard</code> maupun <code>RecipeTile</code> tidak menyimpan state favorit secara lokal di dalam masing-masing widget. Keduanya membaca sumber kebenaran tunggal (<em>single source of truth</em>), yaitu <code>FavoriteProvider</code> yang dipasang di atas <code>MaterialApp</code> melalui <code>MultiProvider</code> sejak Modul 6, menggunakan <code>context.watch&lt;FavoriteProvider&gt;().isFavorite(recipe)</code> dan mengubahnya lewat <code>context.read&lt;FavoriteProvider&gt;().toggle(recipe)</code>. Pencocokan dilakukan berdasarkan <code>recipe.id</code>, sehingga saat <code>_isGrid</code> berubah dan pohon widget mengganti <code>RecipeGridCard</code> dengan <code>RecipeTile</code>, widget baru langsung membaca daftar <code>_items</code> yang sama.
+          </p>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">2</div>
+          <h3 class="step-title">Apa yang Terjadi Jika Baris <code>if (loadingProgress == null) return child;</code> Dihapus dari <code>loadingBuilder</code>?</h3>
+        </div>
+        <div class="step-body">
+          <p>
+            Jika baris <code>if (loadingProgress == null) return child;</code> dihapus, foto resep yang telah selesai diunduh tidak akan pernah muncul di layar. Flutter memanggil <code>loadingBuilder</code> baik selama proses unduhan berlangsung (saat <code>loadingProgress</code> berisi objek <code>ImageChunkEvent</code>) maupun ketika unduhan selesai (saat <code>loadingProgress</code> bernilai <code>null</code>). Tanpa penjagaan kondisi tersebut, <code>loadingBuilder</code> akan selalu mengembalikan widget loading (<code>ColoredBox</code> abu-abu dengan ikon <code>Icons.restaurant_menu</code>), sehingga UI terjebak selamanya pada <em>loading state</em>.
+          </p>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">3</div>
+          <h3 class="step-title">Perhitungan Pixel Decode dengan &amp; Tanpa <code>cacheWidth: 168</code> (Foto Asli 1200 &times; 800 px)</h3>
+        </div>
+        <div class="step-body">
+          <p>
+            Untuk foto asli berukuran <code>1200 &times; 800</code> pixel, decode <strong>tanpa <code>cacheWidth</code></strong> memakan <code>1200 &times; 800 = 960.000</code> pixel per gambar. Dengan <strong><code>cacheWidth: 168</code></strong>, Flutter mempertahankan rasio aspek asli (<code>1200/800 = 3/2</code>) sehingga tinggi menjadi <code>168 &times; (800/1200) = 112</code> pixel dan totalnya hanya <code>168 &times; 112 = 18.816</code> pixel (sekitar <strong>51&times; lebih hemat</strong>). Ketika jumlah resep mencapai 50 item pada Modul 8, decode tanpa <code>cacheWidth</code> membutuhkan <code>50 &times; 960.000 = 48.000.000</code> pixel (~183 MB pada RGBA 4 byte/pixel), sedangkan dengan <code>cacheWidth: 168</code> hanya <code>50 &times; 18.816 = 940.800</code> pixel (~3,6 MB). Catatan penting: <code>cacheWidth</code> hanya membatasi ukuran bitmap di memori saat di-decode, bukan mengecilkan ukuran unduhan file dari server.
+          </p>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">4</div>
+          <h3 class="step-title">Mengapa Logo Menggunakan <code>Image.asset</code> dan Foto Resep Menggunakan <code>Image.network</code>?</h3>
+        </div>
+        <div class="step-body">
+          <p>
+            Logo ResepKu lebih tepat disimpan sebagai asset lokal (<code>Image.asset</code>) karena bersifat statis, berukuran kecil, jarang berubah, dan harus langsung tampil di <code>AppBar</code> sejak aplikasi dibuka—termasuk saat perangkat offline tanpa delay jaringan maupun risiko gagal muat. Sebaliknya, foto resep tidak seharusnya dimasukkan ke folder <code>assets/</code> karena jumlahnya dapat terus bertambah (misalnya 30–50+ resep dari API pada Modul 8), berukuran besar sehingga membengkakkan ukuran APK/installer, serta bersifat dinamis dari server sehingga perlu dimuat lewat <code>Image.network</code> lengkap dengan <em>loading state</em> dan <em>error state</em>.
+          </p>
+        </div>
+      </div>
+
+      <!-- M. VALIDASI AKHIR & KESIMPULAN -->
+      <h2 class="section-title">M. Validasi Akhir dan Kesimpulan</h2>
+      <div class="step-card">
+        <div class="step-body">
+          <p>
+            Pemeriksaan akhir menggunakan <code>flutter analyze</code> menunjukkan <strong><code>No issues found!</code></strong>, widget test otomatis <code>verify_modul7_test.dart</code> lulus seluruhnya, dan <code>flutter build web</code> berhasil dikompilasi pada branch <code>praktikum7</code> dengan kondisi working tree bersih.
+          </p>
+
+          <div class="row g-3 mt-2 mb-4">
+            <div class="col-md-6">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/validasi/09_01_flutter_analyze.png" alt="Output flutter analyze final: No issues found!" />
+                <figcaption><code>flutter analyze</code> final: <em>No issues found!</em></figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak7-figure">
+                <img src="img/imglaprak/laprak_AppMob_7/validasi/09_07_final_git_branch.png" alt="Status Git final pada branch praktikum7 working tree clean" />
+                <figcaption>Status Git final pada branch <code>praktikum7</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-4 col-sm-6">
+              <figure class="laprak7-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_7/validasi/09_02_final_home.png" alt="Tampilan HomePage final mode list" />
+                <figcaption><code>HomePage</code> final (list).</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-4 col-sm-6">
+              <figure class="laprak7-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_7/validasi/09_03_final_grid.png" alt="Tampilan HomePage final mode grid dengan favorit dan badge" />
+                <figcaption><code>HomePage</code> final (grid).</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-4 col-sm-6">
+              <figure class="laprak7-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_7/validasi/09_04_final_detail.png" alt="DetailPage final dengan SliverAppBar foto besar" />
+                <figcaption><code>DetailPage</code> final (<code>SliverAppBar</code>).</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak7-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_7/validasi/09_05_final_favorite.png" alt="FavoritePage final dengan thumbnail dan Divider" />
+                <figcaption><code>FavoritePage</code> final.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak7-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_7/validasi/09_06_final_filter.png" alt="Filter cuisine Italian final" />
+                <figcaption>Filter cuisine <em>Italian</em> final.</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="callout-box">
+            <h4 class="h5 fw-bold mb-2" style="color: #dbc2a6;">Kesimpulan</h4>
+            <p class="mb-2">
+              Pengembangan <strong>ResepKu</strong> pada Modul 7 menunjukkan pemisahan yang jelas antara media statis dan dinamis: logo serta placeholder dan font <code>Poppins</code> didaftarkan di <code>pubspec.yaml</code> agar langsung tersedia offline melalui <code>Image.asset</code> dan <code>ThemeData</code>, sedangkan foto resep dimuat dari server melalui <code>Image.network</code> (dengan optimasi <code>cacheWidth: 168</code> pada thumbnail dan <code>500</code> pada kartu grid) lengkap dengan <em>loadingBuilder</em> dan <em>errorBuilder</em> agar aplikasi tetap stabil dan hemat memori.
+            </p>
+            <p class="mb-0">
+              Penerapan <code>ListView.builder</code> dan <code>GridView.builder</code> memungkinkan daftar resep dirender secara <em>lazy</em> dalam dua tata letak berbeda (dengan ukuran kartu grid <code>168 &times; 224 dp</code> pada layar <code>360 dp</code>). Pergantian mode tampilan (<code>_isGrid</code>) dan filter cuisine (<code>_cuisine</code> via <code>ChoiceChip</code>) cukup dikelola dengan <code>setState()</code> lokal di <code>HomePage</code>, sementara daftar favorit tetap sinkron lintas tampilan melalui <code>FavoriteProvider</code>—dan semakin rapi dengan <code>ListView.separated</code>, <code>Dismissible</code>, serta <code>SliverAppBar</code> + <code>cached_network_image</code> pada halaman detail.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- N. SOURCE CODE -->
+      <h2 class="section-title">N. Source Code (Branch <code>praktikum7</code>)</h2>
+      <div class="step-card">
+        <div class="step-body">
+          <p>
+            Seluruh kode sumber Modul 7 dan berkas dokumentasi pengujian tersedia pada repository GitHub <strong>branch <code>praktikum7</code></strong>:
+          </p>
+          <div class="mb-3">
+            <a href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/tree/praktikum7" target="_blank" rel="noopener noreferrer" class="btn-laporan ms-0">
+              <i class="bi bi-github"></i> Buka Branch praktikum7 di GitHub
+            </a>
+          </div>
+
+          <div class="sub-section-title">Tautan Langsung Berkas (Branch <code>praktikum7</code>)</div>
+          <div class="source-link-grid">
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/praktikum7/pubspec.yaml" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-file-earmark-code"></i> <span>pubspec.yaml</span>
+            </a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/praktikum7/lib/main.dart" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-file-earmark-code"></i> <span>lib/main.dart</span>
+            </a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/praktikum7/lib/widgets/recipe_image.dart" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-file-earmark-code"></i> <span>lib/widgets/recipe_image.dart</span>
+            </a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/praktikum7/lib/widgets/recipe_tile.dart" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-file-earmark-code"></i> <span>lib/widgets/recipe_tile.dart</span>
+            </a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/praktikum7/lib/widgets/recipe_grid_card.dart" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-file-earmark-code"></i> <span>lib/widgets/recipe_grid_card.dart</span>
+            </a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/praktikum7/lib/pages/home_page.dart" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-file-earmark-code"></i> <span>lib/pages/home_page.dart</span>
+            </a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/praktikum7/lib/pages/detail_page.dart" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-file-earmark-code"></i> <span>lib/pages/detail_page.dart</span>
+            </a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/praktikum7/lib/pages/favorite_page.dart" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-file-earmark-code"></i> <span>lib/pages/favorite_page.dart</span>
+            </a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/praktikum7/lib/providers/favorite_provider.dart" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-file-earmark-code"></i> <span>lib/providers/favorite_provider.dart</span>
+            </a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/praktikum7/lib/providers/theme_provider.dart" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-file-earmark-code"></i> <span>lib/providers/theme_provider.dart</span>
+            </a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/praktikum7/docs/analisis-modul7.md" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-file-earmark-text"></i> <span>docs/analisis-modul7.md</span>
+            </a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/praktikum7/docs/perhitungan-grid-modul7.md" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-file-earmark-text"></i> <span>docs/perhitungan-grid-modul7.md</span>
+            </a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/praktikum7/docs/hasil-pengujian-modul7.md" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-file-earmark-text"></i> <span>docs/hasil-pengujian-modul7.md</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigasi Bawah -->
+      <div class="text-center mt-4">
+        <a href="report.html" class="btn-laporan">
+          <i class="bi bi-arrow-left"></i> Kembali ke Katalog Report
+        </a>
+      </div>
+
+    </main>
+
+    <!-- Section Footer -->
+    <footer class="footer pb-3 text-center" style="background-color: #2b332b; border-top: 1px solid #414a37;">
+      <div class="container pt-4">
+        <div class="social-icons-footer mb-3">
+          <a href="https://www.linkedin.com/in/regi-heksa-462906320/"><i class="bi bi-linkedin" style="color: #dbc2a6;"></i></a>
+          <a href="https://github.com/Regi3051/"><i class="bi bi-github" style="color: #dbc2a6;"></i></a>
+          <a href="https://wa.me/+6281261265154"><i class="bi bi-whatsapp" style="color: #dbc2a6;"></i></a>
+          <a href="https://www.instagram.com/_kur00__/"><i class="bi bi-instagram" style="color: #dbc2a6;"></i></a>
+        </div>
+        <p style="color: #aeb4a2;"><small>© 2026 Regi Heksa Ananda. All rights reserved.</small></p>
+      </div>
+    </footer>
+    <!-- End of Section Footer -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <script src="admin_session.js"></script>
+  </body>
+</html>
