@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
+
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      body {
+        background-color: #2b332b;
+        color: #dbc2a6;
+      }
+      .report-hero {
+        margin-top: 5rem;
+        padding: 3.5rem 0 2rem 0;
+        text-align: center;
+      }
+      .report-hero h1 {
+        font-weight: bold;
+        font-size: 2.3rem;
+        color: #dbc2a6;
+        line-height: 1.3;
+      }
+      .report-hero .badge {
+        background-color: #99744a;
+        color: #2b332b;
+        font-size: 0.9rem;
+        padding: 8px 16px;
+        border-radius: 20px;
+        margin-bottom: 15px;
+        font-weight: bold;
+      }
+      .report-hero p {
+        color: #aeb4a2;
+        margin-top: 10px;
+      }
+      .breadcrumb-laprak6 {
+        display: inline-flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        background-color: rgba(65, 74, 55, 0.7);
+        border: 1px solid #99744a;
+        border-radius: 25px;
+        padding: 6px 18px;
+        margin-bottom: 1.5rem;
+        font-size: 0.9rem;
+        color: #aeb4a2;
+      }
+      .breadcrumb-laprak6 a {
+        color: #dbc2a6;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .breadcrumb-laprak6 a:hover {
+        color: #99744a;
+        text-decoration: underline;
+      }
+      .content-wrapper {
+        max-width: 960px;
+        margin: 0 auto;
+        padding-bottom: 5rem;
+      }
+      .btn-laporan {
+        background-color: transparent;
+        color: #dbc2a6;
+        font-weight: bold;
+        border: 2px solid #99744a;
+        padding: 9px 22px;
+        border-radius: 25px;
+        transition: 0.3s;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin: 6px;
+      }
+      .btn-laporan:hover {
+        background-color: #99744a;
+        color: #2b332b;
+      }
+      .step-card {
+        background-color: #414a37;
+        border: 1px solid #99744a;
+        border-radius: 12px;
+        padding: 28px;
+        margin-bottom: 28px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      }
+      .step-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 18px;
+        border-bottom: 1px solid rgba(219, 194, 166, 0.2);
+        padding-bottom: 14px;
+      }
+      .step-number {
+        background-color: #99744a;
+        color: #2b332b;
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 50%;
+        font-weight: bold;
+        font-size: 1.05rem;
+        margin-right: 14px;
+      }
+      .step-title {
+        font-size: 1.25rem;
+        font-weight: bold;
+        color: #dbc2a6;
+        margin: 0;
+      }
+      .step-body {
+        color: #e0d5c1;
+        line-height: 1.75;
+      }
+      .step-body p {
+        margin-bottom: 14px;
+        text-align: justify;
+      }
+      .step-body ul, .step-body ol {
+        margin-bottom: 16px;
+        padding-left: 1.3rem;
+      }
+      .step-body li {
+        margin-bottom: 6px;
+      }
+      .step-body code {
+        background-color: rgba(43, 51, 43, 0.75);
+        color: #dbc2a6;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.9em;
+      }
+      .section-title {
+        font-weight: bold;
+        color: #dbc2a6;
+        margin-top: 42px;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #99744a;
+        padding-bottom: 10px;
+        font-size: 1.65rem;
+      }
+      .sub-section-title {
+        color: #dbc2a6;
+        font-weight: 700;
+        font-size: 1.2rem;
+        margin: 22px 0 12px 0;
+      }
+      .req-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        gap: 10px;
+        margin-top: 18px;
+        text-align: left;
+      }
+      .req-item {
+        background-color: rgba(65, 74, 55, 0.85);
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        border-left: 3px solid #99744a;
+        color: #e0d5c1;
+      }
+      .req-item strong {
+        color: #dbc2a6;
+        display: block;
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .code-block-laprak6 {
+        background-color: #2b332b;
+        color: #e0d5c1;
+        border: 1px solid #99744a;
+        border-radius: 8px;
+        padding: 16px;
+        overflow-x: auto;
+        font-family: Consolas, 'Courier New', monospace;
+        font-size: 0.88rem;
+        line-height: 1.55;
+        margin: 14px 0;
+        text-align: left;
+      }
+      .laprak6-figure {
+        margin: 16px 0;
+        text-align: center;
+      }
+      .laprak6-figure img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        border: 2px solid #2b332b;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      }
+      .laprak6-figure.mobile-shot img {
+        max-width: 300px;
+        width: 100%;
+      }
+      .laprak6-figure figcaption {
+        margin-top: 8px;
+        font-size: 0.88rem;
+        font-style: italic;
+        color: #aeb4a2;
+      }
+      .table-laprak6 {
+        width: 100%;
+        color: #e0d5c1;
+        border-color: #99744a;
+        margin-top: 12px;
+      }
+      .table-laprak6 thead th {
+        background-color: #2b332b;
+        color: #dbc2a6;
+        border-color: #99744a;
+        font-weight: 700;
+      }
+      .table-laprak6 tbody td {
+        background-color: rgba(43, 51, 43, 0.45);
+        border-color: rgba(153, 116, 74, 0.45);
+        vertical-align: middle;
+      }
+      .badge-pass {
+        background-color: #2f6f4e;
+        color: #fff;
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        display: inline-block;
+      }
+      .callout-box {
+        background-color: rgba(43, 51, 43, 0.65);
+        border-left: 4px solid #99744a;
+        border-radius: 6px;
+        padding: 14px 18px;
+        margin: 16px 0;
+        color: #e0d5c1;
+      }
+      .source-link-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 10px;
+        margin-top: 16px;
+      }
+      .source-file-link {
+        background-color: rgba(43, 51, 43, 0.7);
+        border: 1px solid #99744a;
+        border-radius: 8px;
+        padding: 10px 14px;
+        color: #dbc2a6;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.9rem;
+        transition: 0.2s;
+      }
+      .source-file-link:hover {
+        background-color: #99744a;
+        color: #2b332b;
+      }
+      @media (max-width: 768px) {
+        .report-hero h1 {
+          font-size: 1.7rem;
+        }
+        .step-card {
+          padding: 20px 16px;
+        }
+        .btn-laporan {
+          width: 100%;
+          margin: 6px 0;
+        }
+      }
+    </style>
+    <title>Laporan Praktikum 6 - Aplikasi Mobile - Portfolio Regi</title>
+  </head>
+
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar fixed-top navbar-expand-lg navbar-dark bg-dark shadow">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">Regi Heksa</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link px-lg-4" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-lg-4" href="about.html">About Me</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-lg-4" href="portofolio.html">Portfolio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active px-lg-4" aria-current="page" href="report.html">Report</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-lg-4" href="contact.html">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <!-- End Navbar -->
+
+    <!-- Hero Section -->
+    <section class="report-hero container">
+      <div>
+        <nav aria-label="breadcrumb" class="breadcrumb-laprak6">
+          <a href="report.html">Report</a>
+          <span>&gt;</span>
+          <span>Praktikum Aplikasi Mobile</span>
+          <span>&gt;</span>
+          <strong>Praktikum 6</strong>
+        </nav>
+      </div>
+      <div>
+        <span class="badge">Modul Praktikum 6 &bull; DIF61145</span>
+      </div>
+      <h1>Laporan Praktikum 6 — State Management pada Aplikasi ResepKu</h1>
+      <p><i class="bi bi-person me-1"></i> Regi Heksa Ananda (2411533004)</p>
+
+      <div class="mt-3 d-flex justify-content-center flex-wrap">
+        <a href="report.html" class="btn-laporan">
+          <i class="bi bi-arrow-left"></i> Kembali ke Report
+        </a>
+        <a href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu" target="_blank" rel="noopener noreferrer" class="btn-laporan">
+          <i class="bi bi-github"></i> Repository GitHub ResepKu
+        </a>
+      </div>
+
+      <!-- Metadata Identitas Akademik -->
+      <div class="req-grid mt-4" style="max-width: 960px; margin-left: auto; margin-right: auto;">
+        <div class="req-item"><strong>Mata Kuliah</strong>Praktikum Aplikasi Mobile</div>
+        <div class="req-item"><strong>Kode Mata Kuliah</strong>DIF61145</div>
+        <div class="req-item"><strong>Modul &amp; Materi</strong>Praktikum 6 — State Management (setState() &amp; Provider)</div>
+        <div class="req-item"><strong>Departemen / Fakultas</strong>Informatika / Fakultas Teknologi Informasi</div>
+        <div class="req-item"><strong>Universitas</strong>Universitas Andalas</div>
+        <div class="req-item"><strong>Mahasiswa</strong>Regi Heksa Ananda (2411533004)</div>
+      </div>
+    </section>
+
+    <!-- Content Area -->
+    <main class="container content-wrapper">
+
+      <!-- A. PENDAHULUAN -->
+      <h2 class="section-title">A. Pendahuluan</h2>
+      <div class="step-card">
+        <div class="step-body">
+          <p>
+            Praktikum Modul 6 membahas pengelolaan state (<em>state management</em>) pada aplikasi Flutter melalui dua pendekatan utama, yaitu <strong>state lokal</strong> menggunakan <code>setState()</code> pada <code>StatefulWidget</code> dan <strong>state global</strong> menggunakan package <code>provider</code>. Dalam paradigma UI deklaratif Flutter, tampilan merupakan fungsi dari state (<code>UI = f(state)</code>), sehingga pemilihan tempat penyimpanan state sangat menentukan kerapian arsitektur dan sinkronisasi data antarkomponen.
+          </p>
+          <p>
+            Aplikasi yang dikembangkan pada praktikum ini adalah <strong>ResepKu</strong>, yang sekaligus menjadi basis proyek berkelanjutan untuk Modul 6 sampai Modul 10. Permasalahan utama yang dijawab oleh praktikum ini adalah perbedaan cakupan data: <strong>jumlah porsi resep</strong> hanya dibutuhkan oleh halaman detail selama halaman dibuka, sedangkan <strong>daftar resep favorit</strong> dibutuhkan secara bersamaan oleh daftar resep di <code>HomePage</code> (<code>RecipeTile</code>), ikon badge pada <code>AppBar</code> (<code>FavoriteBadgeButton</code>), tombol favorit di <code>DetailPage</code>, dan halaman <code>FavoritePage</code>.
+          </p>
+        </div>
+      </div>
+
+      <!-- B. TUJUAN PRAKTIKUM -->
+      <h2 class="section-title">B. Tujuan Praktikum</h2>
+      <div class="step-card">
+        <div class="step-body">
+          <p>Berdasarkan Modul Praktikum 6, setelah menyelesaikan praktikum ini mahasiswa mampu:</p>
+          <ol class="mb-0">
+            <li>Membuat state lokal menggunakan <code>StatefulWidget</code> dan <code>setState()</code> pada fitur pengaturan jumlah porsi di halaman detail.</li>
+            <li>Menjelaskan keterbatasan state lokal ketika satu data dibutuhkan oleh banyak widget dan halaman secara bersamaan.</li>
+            <li>Membuat state global menggunakan package <code>provider</code> (<code>ChangeNotifier</code> dan <code>MultiProvider</code>) pada fitur favorit.</li>
+            <li>Membaca dan memperbarui state menggunakan <code>context.watch</code>, <code>context.read</code>, dan <code>Consumer</code> di beberapa halaman.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- C. TOOLS DAN ENVIRONMENT -->
+      <h2 class="section-title">C. Tools dan Environment</h2>
+      <div class="step-card">
+        <div class="step-body">
+          <p>Lingkungan pengembangan dan perangkat lunak yang digunakan selama pengerjaan praktikum ResepKu:</p>
+          <ul>
+            <li><strong>Flutter SDK:</strong> versi <code>3.47.2</code> (channel stable).</li>
+            <li><strong>Dart SDK:</strong> versi <code>3.13.2</code> dengan DevTools <code>2.60.0</code>.</li>
+            <li><strong>Code Editor:</strong> Visual Studio Code dengan ekstensi Flutter &amp; Dart.</li>
+            <li><strong>Target Eksekusi &amp; Pengujian:</strong> Android Emulator / perangkat Android (serta verifikasi tampilan aplikasi berjalan melalui Flutter Web pada viewport mobile <code>412&times;892</code>).</li>
+            <li><strong>Package Eksternal:</strong> <code>provider: ^6.1.6</code> pada <code>pubspec.yaml</code>.</li>
+            <li><strong>Version Control:</strong> Git dan GitHub untuk pelacakan commit tiap tahapan praktikum.</li>
+          </ul>
+
+          <div class="row g-3 mt-2">
+            <div class="col-md-6">
+              <figure class="laprak6-figure">
+                <img src="img/imglaprak/laprak_AppMob_6/persiapan/01_01_flutter_version.png" alt="Output perintah flutter --version menampilkan Flutter 3.47.2 dan Dart 3.13.2" />
+                <figcaption>Pemeriksaan versi Flutter 3.47.2 dan Dart 3.13.2 menggunakan <code>flutter --version</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak6-figure">
+                <img src="img/imglaprak/laprak_AppMob_6/persiapan/01_02_flutter_doctor.png" alt="Output perintah flutter doctor memeriksa toolchain Android dan Chrome" />
+                <figcaption>Pemeriksaan kelengkapan toolchain melalui <code>flutter doctor</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak6-figure">
+                <img src="img/imglaprak/laprak_AppMob_6/persiapan/01_03_project_structure.png" alt="Struktur folder lib/ dan docs/ pada proyek ResepKu" />
+                <figcaption>Struktur direktori akhir <code>lib/</code> dan <code>docs/</code> proyek ResepKu.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak6-figure">
+                <img src="img/imglaprak/laprak_AppMob_6/persiapan/01_04_pubspec_dependencies.png" alt="Konfigurasi dependencies provider ^6.1.6 pada pubspec.yaml" />
+                <figcaption>Pendaftaran dependency <code>provider: ^6.1.6</code> pada berkas <code>pubspec.yaml</code>.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- D. STRUKTUR PROJECT -->
+      <h2 class="section-title">D. Struktur Project</h2>
+      <div class="step-card">
+        <div class="step-body">
+          <p>Struktur direktori aktual pada repository GitHub <code>2411533004_KelasB_AppMob_ResepKu</code> (branch <code>main</code>):</p>
+          <pre class="code-block-laprak6">2411533004_KelasB_AppMob_ResepKu/
+├── docs/
+│   └── analisis-praktikum.md
+├── lib/
+│   ├── main.dart
+│   ├── data/
+│   │   └── dummy_recipes.dart
+│   ├── models/
+│   │   └── recipe.dart
+│   ├── pages/
+│   │   ├── detail_page.dart
+│   │   ├── favorite_page.dart
+│   │   ├── home_page.dart
+│   │   └── settings_page.dart
+│   ├── providers/
+│   │   ├── favorite_provider.dart
+│   │   └── theme_provider.dart
+│   └── widgets/
+│       ├── favorite_badge_button.dart
+│       ├── identity_footer.dart
+│       └── recipe_tile.dart
+├── pubspec.yaml
+└── README.md</pre>
+
+          <ul>
+            <li><strong><code>models/</code>:</strong> Menyimpan class model data <code>Recipe</code> untuk merepresentasikan entitas resep dan properti terhitungnya.</li>
+            <li><strong><code>data/</code>:</strong> Menyimpan data statis sementara <code>dummyRecipes</code> yang berisi enam resep awal dari DummyJSON Recipes.</li>
+            <li><strong><code>providers/</code>:</strong> Menyimpan class state global berbasis <code>ChangeNotifier</code>, yaitu <code>FavoriteProvider</code> dan <code>ThemeProvider</code>.</li>
+            <li><strong><code>pages/</code>:</strong> Menyimpan halaman-halaman antarmuka aplikasi: <code>HomePage</code>, <code>DetailPage</code>, <code>FavoritePage</code>, dan <code>SettingsPage</code>.</li>
+            <li><strong><code>widgets/</code>:</strong> Menyimpan komponen UI modular yang dipakai ulang, yakni <code>IdentityFooter</code>, <code>RecipeTile</code>, dan <code>FavoriteBadgeButton</code>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- E. BAGIAN A — MENYIAPKAN RESEPKU DAN STATE LOKAL -->
+      <h2 class="section-title">E. Bagian A — Menyiapkan ResepKu dan State Lokal</h2>
+
+      <!-- A.1 -->
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">A.1</div>
+          <h3 class="step-title">Membuat Project &amp; Footer Identitas</h3>
+        </div>
+        <div class="step-body">
+          <p>
+            Tahap awal dilakukan dengan membuat proyek Flutter baru menggunakan perintah <code>flutter create resepku</code>, menyusun subfolder <code>models</code>, <code>data</code>, <code>providers</code>, <code>pages</code>, dan <code>widgets</code> di dalam <code>lib/</code>, serta menghapus berkas bawaan <code>test/widget_test.dart</code> agar tidak memunculkan error referensi <code>MyApp</code>.
+          </p>
+          <p>
+            Selanjutnya dibuat <code>lib/widgets/identity_footer.dart</code> yang berisi konstanta <code>kNim = '2411533004'</code> dan <code>kNama = 'Regi Heksa Ananda'</code>. Widget <code>IdentityFooter</code> dipasang satu kali pada parameter <code>builder</code> di <code>MaterialApp</code> dalam <code>lib/main.dart</code> sehingga footer identitas mahasiswa otomatis tampil pada setiap halaman aplikasi (<code>HomePage</code>, <code>DetailPage</code>, <code>FavoritePage</code>, dan <code>SettingsPage</code>).
+          </p>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <figure class="laprak6-figure">
+                <img src="img/imglaprak/laprak_AppMob_6/bagian_a/02_03_identity_footer.png" alt="Kode lib/widgets/identity_footer.dart dengan kNim dan kNama" />
+                <figcaption>Implementasi <code>IdentityFooter</code> pada <code>lib/widgets/identity_footer.dart</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak6-figure">
+                <img src="img/imglaprak/laprak_AppMob_6/bagian_a/02_04_main_initial.png" alt="Kode lib/main.dart versi awal dengan MaterialApp dan IdentityFooter" />
+                <figcaption>Konfigurasi awal <code>lib/main.dart</code> yang memasang <code>IdentityFooter</code> di <code>MaterialApp.builder</code>.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- A.2 -->
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">A.2</div>
+          <h3 class="step-title">Model Recipe</h3>
+        </div>
+        <div class="step-body">
+          <p>
+            Model <code>Recipe</code> pada <code>lib/models/recipe.dart</code> mendefinisikan struktur data satu resep bertipe <em>immutable</em> (menggunakan <code>final</code> dan konstruktor <code>const</code>) dengan field <code>id</code>, <code>name</code>, <code>cuisine</code>, <code>difficulty</code>, <code>prepTimeMinutes</code>, <code>cookTimeMinutes</code>, <code>servings</code>, <code>caloriesPerServing</code>, <code>rating</code>, <code>image</code> (disiapkan untuk Modul 7), dan daftar <code>ingredients</code>.
+          </p>
+          <p>
+            Di dalamnya terdapat getter <code>int get totalTimeMinutes =&gt; prepTimeMinutes + cookTimeMinutes;</code> yang menghitung total waktu persiapan dan memasak tanpa perlu dipanggil menggunakan tanda kurung.
+          </p>
+          <figure class="laprak6-figure">
+            <img src="img/imglaprak/laprak_AppMob_6/bagian_a/02_01_recipe_model.png" alt="Implementasi class Recipe pada lib/models/recipe.dart" />
+            <figcaption>Kode <code>lib/models/recipe.dart</code> beserta getter <code>totalTimeMinutes</code>.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- A.3 -->
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">A.3</div>
+          <h3 class="step-title">Data Dummy</h3>
+        </div>
+        <div class="step-body">
+          <p>
+            Berkas <code>lib/data/dummy_recipes.dart</code> menyediakan daftar konstan <code>dummyRecipes</code> berisi enam resep awal yang selaras dengan API <code>dummyjson.com/recipes</code> (ID 1 sampai 6): <em>Classic Margherita Pizza</em>, <em>Vegetarian Stir-Fry</em>, <em>Chocolate Chip Cookies</em>, <em>Chicken Alfredo Pasta</em>, <em>Mango Salsa Chicken</em>, dan <em>Quinoa Salad with Avocado</em>. Pada Modul 8 sumber data ini akan diganti dengan HTTP request tanpa mengubah lapisan UI.
+          </p>
+          <figure class="laprak6-figure">
+            <img src="img/imglaprak/laprak_AppMob_6/bagian_a/02_02_dummy_recipes.png" alt="Enam data resep awal pada lib/data/dummy_recipes.dart" />
+            <figcaption>Daftar 6 resep awal pada <code>lib/data/dummy_recipes.dart</code>.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- A.4 -->
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">A.4</div>
+          <h3 class="step-title">HomePage dan RecipeTile</h3>
+        </div>
+        <div class="step-body">
+          <p>
+            Pada versi awal Bagian A, <code>HomePage</code> (<code>lib/pages/home_page.dart</code>) menampilkan <code>Scaffold</code> dengan <code>AppBar</code> berjudul <code>ResepKu</code> dan <code>ListView</code> yang merender seluruh item <code>dummyRecipes</code> ke dalam widget <code>RecipeTile</code>. Widget <code>RecipeTile</code> (<code>lib/widgets/recipe_tile.dart</code>) merender <code>ListTile</code> dengan inisial huruf pertama di <code>CircleAvatar</code>, nama resep, informasi jenis masakan, <code>totalTimeMinutes</code>, serta rating, lalu menavigasi ke <code>DetailPage(recipe: recipe)</code> melalui <code>Navigator.push</code> saat ditekan (<code>onTap</code>).
+          </p>
+          <div class="row g-3 align-items-center">
+            <div class="col-md-6">
+              <figure class="laprak6-figure">
+                <img src="img/imglaprak/laprak_AppMob_6/bagian_a/02_05_home_page.png" alt="Kode HomePage versi awal" />
+                <figcaption>Kode <code>lib/pages/home_page.dart</code> versi awal.</figcaption>
+              </figure>
+              <figure class="laprak6-figure">
+                <img src="img/imglaprak/laprak_AppMob_6/bagian_a/02_06_recipe_tile_initial.png" alt="Kode RecipeTile versi awal" />
+                <figcaption>Kode <code>lib/widgets/recipe_tile.dart</code> versi awal dengan navigasi ke <code>DetailPage</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak6-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_6/bagian_a/02_09_home_initial.png" alt="Tampilan aplikasi HomePage awal dengan 6 resep dan footer identitas" />
+                <figcaption>Tampilan aplikasi <code>HomePage</code> awal dengan 6 resep dan footer identitas.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- A.5 -->
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">A.5</div>
+          <h3 class="step-title">DetailPage Menggunakan setState()</h3>
+        </div>
+        <div class="step-body">
+          <p>
+            <code>DetailPage</code> (<code>lib/pages/detail_page.dart</code>) dibuat sebagai <code>StatefulWidget</code> karena jumlah porsi dapat berubah secara interaktif. Nilai awal <code>_servings</code> diinisialisasi di dalam <code>initState()</code> menggunakan <code>widget.recipe.servings</code>. Penambahan dan pengurangan porsi ditangani oleh method <code>_addServing()</code> dan <code>_removeServing()</code> dengan membungkus perubahan nilai ke dalam <code>setState()</code>.
+          </p>
+          <p>
+            Untuk menjaga agar jumlah porsi tidak turun di bawah 1, tombol kurang (<code>Icons.remove</code>) menggunakan logika kondisional <code>onPressed: _servings &gt; 1 ? _removeServing : null</code>. Saat <code>_servings == 1</code>, <code>onPressed</code> bernilai <code>null</code> sehingga Material 3 otomatis menonaktifkan tombol tersebut. Total kalori dihitung secara dinamis melalui <code>final totalCalories = recipe.caloriesPerServing * _servings;</code>.
+          </p>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <figure class="laprak6-figure">
+                <img src="img/imglaprak/laprak_AppMob_6/bagian_a/02_07_detail_page_state_part1.png" alt="Kode DetailPage inisialisasi _servings pada initState" />
+                <figcaption>Bagian 1 kode <code>DetailPage</code>: <code>StatefulWidget</code> dan <code>initState()</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak6-figure">
+                <img src="img/imglaprak/laprak_AppMob_6/bagian_a/02_08_detail_page_state_part2.png" alt="Kode DetailPage perhitungan kalori dan tombol tambah/kurang porsi" />
+                <figcaption>Bagian 2 kode <code>DetailPage</code>: pembatasan tombol porsi minimum dan daftar bahan.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak6-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_6/bagian_a/02_10_detail_initial.png" alt="DetailPage awal Classic Margherita Pizza dengan porsi 4 dan kalori 1200 kkal" />
+                <figcaption>Kondisi awal <code>DetailPage</code> Classic Margherita Pizza: porsi 4, total kalori 1200 kkal.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak6-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_6/bagian_a/02_12_servings_minimum.png" alt="DetailPage saat porsi 1 dan tombol minus nonaktif" />
+                <figcaption>Saat porsi bernilai 1 (300 kkal), tombol kurang (<code>-</code>) otomatis nonaktif.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- A.6 -->
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">A.6</div>
+          <h3 class="step-title">Checkpoint 1</h3>
+        </div>
+        <div class="step-body">
+          <p>
+            Pengujian pada <strong>Checkpoint 1</strong> dilakukan pada halaman detail resep <em>Classic Margherita Pizza</em> (<code>caloriesPerServing = 300</code>). Ketika tombol tambah ditekan hingga jumlah porsi menjadi <strong>6</strong>, <code>setState()</code> memicu pembaruan UI sehingga total kalori terhitung sebesar <code>6 &times; 300 = 1800 kkal</code>, membuktikan hubungan berbanding lurus antara jumlah porsi dan total kalori dengan footer identitas tetap terlihat di bagian bawah.
+          </p>
+          <figure class="laprak6-figure mobile-shot">
+            <img src="img/imglaprak/laprak_AppMob_6/bagian_a/02_11_checkpoint1_servings6.png" alt="Checkpoint 1 Classic Margherita Pizza porsi 6 dengan total kalori 1800 kkal" />
+            <figcaption>Checkpoint 1: Classic Margherita Pizza dengan porsi 6 dan total kalori 1800 kkal serta footer identitas.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- F. BAGIAN B — EKSPERIMEN FAVORIT DENGAN STATE LOKAL -->
+      <h2 class="section-title">F. Bagian B — Eksperimen Favorit dengan State Lokal</h2>
+      <div class="step-card">
+        <div class="step-body">
+          <p>
+            Pada Bagian B, <code>RecipeTile</code> diubah sementara menjadi <code>StatefulWidget</code> dengan menambahkan field lokal <code>bool _isFavorite = false;</code> dan tombol hati di properti <code>trailing</code> yang memanggil <code>setState(() =&gt; _isFavorite = !_isFavorite)</code>. Eksperimen ini memperlihatkan keterbatasan state lokal secara langsung:
+          </p>
+          <ul>
+            <li><strong>State terisolasi di tiap tile:</strong> Data <code>_isFavorite</code> berada di dalam masing-masing instance <code>_RecipeTileState</code>, sehingga ikon hati berubah di tile tersebut saat ditekan.</li>
+            <li><strong>HomePage tidak memiliki satu sumber data bersama:</strong> Parent widget (<code>HomePage</code>) tidak dapat membaca atau menjumlahkan field privat <code>_isFavorite</code> milik seluruh child <code>RecipeTile</code> untuk ditampilkan di judul atau badge <code>AppBar</code>.</li>
+            <li><strong>DetailPage tidak mengetahui status favorit:</strong> Saat membuka <code>DetailPage</code> melalui <code>Navigator.push</code>, route baru berada di luar lingkup state tile sehingga tidak otomatis mengetahui maupun menyinkronkan status favorit.</li>
+            <li><strong>Tidak dapat berbagi state lintas widget/halaman:</strong> Karena kebutuhan favorit bersifat lintas halaman (<em>app state</em>), state harus diangkat ke level global menggunakan <code>Provider</code> pada Bagian C.</li>
+          </ul>
+
+          <div class="row g-3 mt-2">
+            <div class="col-md-6">
+              <figure class="laprak6-figure">
+                <img src="img/imglaprak/laprak_AppMob_6/bagian_b/03_01_recipe_tile_local_state.png" alt="Kode RecipeTile sebagai StatefulWidget dengan field _isFavorite" />
+                <figcaption><code>RecipeTile</code> versi eksperimen dengan state lokal <code>_isFavorite</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak6-figure">
+                <img src="img/imglaprak/laprak_AppMob_6/bagian_b/03_02_local_favorite_setstate.png" alt="Kode IconButton hati yang mengubah _isFavorite menggunakan setState" />
+                <figcaption>Pembaruan ikon hati menggunakan <code>setState()</code> secara lokal pada tile.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak6-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_6/bagian_b/03_03_local_favorite_result.png" alt="Dua resep ditandai favorit di HomePage tanpa badge di AppBar" />
+                <figcaption>Dua resep ditandai favorit di <code>HomePage</code>, tetapi belum ada indikator jumlah di <code>AppBar</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak6-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_6/bagian_b/03_04_local_state_limitation.png" alt="DetailPage tidak menampilkan status favorit karena state berada lokal di RecipeTile" />
+                <figcaption><code>DetailPage</code> tidak mengetahui status favorit karena state masih terkungkung pada <code>RecipeTile</code>.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- G. BAGIAN C — FITUR FAVORIT DENGAN PROVIDER -->
+      <h2 class="section-title">G. Bagian C — Fitur Favorit dengan Provider</h2>
+
+      <!-- C.1 & C.2 -->
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">C.1–C.2</div>
+          <h3 class="step-title">Pemasangan Provider &amp; Class FavoriteProvider</h3>
+        </div>
+        <div class="step-body">
+          <p>
+            Package <code>provider</code> dipasang melalui perintah <code>flutter pub add provider</code> sehingga tercatat pada <code>pubspec.yaml</code>. Selanjutnya dibuat <code>lib/providers/favorite_provider.dart</code> dengan class <code>FavoriteProvider extends ChangeNotifier</code>.
+          </p>
+          <p>
+            Data daftar favorit disimpan pada list privat <code>final List&lt;Recipe&gt; _items = [];</code> dan hanya diekspos ke luar dalam bentuk read-only melalui getter <code>List&lt;Recipe&gt; get items =&gt; List.unmodifiable(_items);</code> serta <code>int get count =&gt; _items.length;</code>. Pengecekan <code>isFavorite(Recipe recipe)</code> membandingkan ID resep (<code>r.id == recipe.id</code>), sedangkan perubahan data dilakukan lewat <code>toggle(Recipe recipe)</code> atau <code>clear()</code> yang selalu memanggil <code>notifyListeners()</code> untuk memberi tahu seluruh listener yang aktif.
+          </p>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <figure class="laprak6-figure">
+                <img src="img/imglaprak/laprak_AppMob_6/bagian_c/04_01_favorite_provider_part1.png" alt="Bagian 1 FavoriteProvider: ChangeNotifier, _items, getter items dan count" />
+                <figcaption><code>FavoriteProvider</code>: enkapsulasi <code>_items</code>, getter <code>items</code>, dan <code>count</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak6-figure">
+                <img src="img/imglaprak/laprak_AppMob_6/bagian_c/04_02_favorite_provider_part2.png" alt="Bagian 2 FavoriteProvider: method isFavorite, toggle, clear, dan notifyListeners" />
+                <figcaption>Method <code>isFavorite()</code>, <code>toggle()</code>, <code>clear()</code>, dan pemanggilan <code>notifyListeners()</code>.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- C.3 -->
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">C.3</div>
+          <h3 class="step-title">Registrasi MultiProvider di Atas MaterialApp</h3>
+        </div>
+        <div class="step-body">
+          <p>
+            Pada <code>lib/main.dart</code>, <code>MultiProvider</code> dipasang membungkus <code>ResepKuApp</code> (di atas <code>MaterialApp</code>). Penempatan di tingkat paling atas pohon widget memastikan seluruh route yang dibuka oleh <code>Navigator</code>—baik <code>HomePage</code>, <code>DetailPage</code>, maupun <code>FavoritePage</code>—dapat mengakses instance <code>FavoriteProvider</code> yang sama. Setelah mengubah <code>main.dart</code>, dilakukan <em>hot restart</em> agar fungsi <code>main()</code> dijalankan ulang.
+          </p>
+          <figure class="laprak6-figure">
+            <img src="img/imglaprak/laprak_AppMob_6/bagian_c/04_03_main_multiprovider.png" alt="Kode lib/main.dart mendaftarkan FavoriteProvider di MultiProvider" />
+            <figcaption>Pemasangan <code>MultiProvider</code> di atas <code>MaterialApp</code> pada <code>lib/main.dart</code>.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- C.4 & C.5 -->
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">C.4–C.5</div>
+          <h3 class="step-title">RecipeTile &amp; Integrasi pada DetailPage</h3>
+        </div>
+        <div class="step-body">
+          <p>
+            <code>RecipeTile</code> dikembalikan menjadi <code>StatelessWidget</code> karena tidak lagi menyimpan status favorit sendiri. Di dalam method <code>build()</code> digunakan <code>context.watch&lt;FavoriteProvider&gt;().isFavorite(recipe)</code> agar tile ikut di-rebuild saat daftar favorit berubah, sementara callback <code>onPressed</code> memakai <code>context.read&lt;FavoriteProvider&gt;().toggle(recipe)</code> untuk memicu aksi tanpa berlangganan perubahan.
+          </p>
+          <p>
+            Pada <code>DetailPage</code>, aplikasi menggabungkan dua jenis state secara bersamaan: <code>_servings</code> dikelola sebagai <strong>state lokal</strong> via <code>setState()</code> untuk menghitung kalori, sedangkan ikon hati di <code>AppBar.actions</code> dikelola sebagai <strong>state global</strong> via <code>FavoriteProvider</code>.
+          </p>
+          <div class="row g-3 align-items-center">
+            <div class="col-md-6">
+              <figure class="laprak6-figure">
+                <img src="img/imglaprak/laprak_AppMob_6/bagian_c/04_04_recipe_tile_provider.png" alt="Kode RecipeTile menggunakan context.watch dan context.read" />
+                <figcaption><code>RecipeTile</code> dengan <code>context.watch</code> dan <code>context.read</code>.</figcaption>
+              </figure>
+              <figure class="laprak6-figure">
+                <img src="img/imglaprak/laprak_AppMob_6/bagian_c/04_05_detail_page_provider.png" alt="Kode DetailPage menggabungkan setState dan Provider" />
+                <figcaption><code>DetailPage</code> mengombinasikan <code>_servings</code> (lokal) dan favorit (Provider).</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak6-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_6/bagian_c/04_10_detail_favorite_filled.png" alt="AppBar DetailPage menampilkan ikon hati terisi tersinkron dengan Provider" />
+                <figcaption>Ikon favorit di <code>AppBar</code> <code>DetailPage</code> langsung terisi sesuai state global.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- C.6 & C.7 -->
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">C.6–C.7</div>
+          <h3 class="step-title">FavoritePage (Consumer) &amp; FavoriteBadgeButton (Badge)</h3>
+        </div>
+        <div class="step-body">
+          <p>
+            <code>FavoritePage</code> (<code>lib/pages/favorite_page.dart</code>) menggunakan widget <code>Consumer&lt;FavoriteProvider&gt;</code> di dalam <code>body</code>. Ketika <code>favorite.count == 0</code>, ditampilkan pesan empty state <em>"Belum ada resep favorit. Tekan ikon hati di daftar resep."</em>; ketika terisi, ditampilkan <code>ListView</code> berisi resep favorit lengkap dengan tombol hapus per item.
+          </p>
+          <p>
+            Sementara itu, <code>FavoriteBadgeButton</code> (<code>lib/widgets/favorite_badge_button.dart</code>) dipisahkan menjadi widget tersendiri yang membaca <code>context.watch&lt;FavoriteProvider&gt;().count</code> dan menampilkannya pada widget Material 3 <code>Badge(isLabelVisible: count &gt; 0, label: Text('$count'))</code> di <code>AppBar</code> <code>HomePage</code>, sehingga hanya bagian ikon badge yang di-rebuild ketika jumlah favorit berubah.
+          </p>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <figure class="laprak6-figure">
+                <img src="img/imglaprak/laprak_AppMob_6/bagian_c/04_06_favorite_page.png" alt="Kode FavoritePage menggunakan Consumer FavoriteProvider" />
+                <figcaption>Kode <code>lib/pages/favorite_page.dart</code> menggunakan <code>Consumer</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak6-figure">
+                <img src="img/imglaprak/laprak_AppMob_6/bagian_c/04_07_favorite_badge_button.png" alt="Kode FavoriteBadgeButton dengan widget Badge Material 3" />
+                <figcaption>Kode <code>lib/widgets/favorite_badge_button.dart</code> menampilkan badge angka favorit.</figcaption>
+              </figure>
+            </div>
+            <div class="col-12">
+              <figure class="laprak6-figure">
+                <img src="img/imglaprak/laprak_AppMob_6/bagian_c/04_08_home_page_final.png" alt="Kode HomePage memasang FavoriteBadgeButton di AppBar.actions" />
+                <figcaption>Pemasangan <code>FavoriteBadgeButton</code> pada <code>AppBar.actions</code> di <code>HomePage</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-4">
+              <figure class="laprak6-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_6/bagian_c/04_09_home_favorite_badge.png" alt="HomePage dengan badge angka 2 dan dua resep favorit" />
+                <figcaption><code>HomePage</code> dengan badge <code>2</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-4">
+              <figure class="laprak6-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_6/bagian_c/04_11_favorite_page_result.png" alt="FavoritePage menampilkan daftar resep favorit" />
+                <figcaption>Daftar resep pada <code>FavoritePage</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-4">
+              <figure class="laprak6-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_6/bagian_c/04_12_favorite_empty_state.png" alt="FavoritePage dalam keadaan kosong menampilkan pesan empty state" />
+                <figcaption>Tampilan empty state <code>FavoritePage</code>.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- C.8 -->
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">C.8</div>
+          <h3 class="step-title">Pengujian Provider (6 Skenario) &amp; Checkpoint 2</h3>
+        </div>
+        <div class="step-body">
+          <p>
+            Pengujian fungsional dilakukan pada 6 skenario modul setelah implementasi <code>FavoriteProvider</code> dan <code>MultiProvider</code>. Seluruh hasil aktual sesuai dengan ekspektasi dan dibuktikan melalui screenshot yang menyertakan footer identitas mahasiswa.
+          </p>
+
+          <div class="table-responsive">
+            <table class="table table-bordered table-laprak6">
+              <thead>
+                <tr>
+                  <th style="width: 50px;">No</th>
+                  <th>Skenario Pengujian</th>
+                  <th>Hasil yang Diharapkan</th>
+                  <th>Hasil Aktual</th>
+                  <th style="width: 100px;">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="text-center">1</td>
+                  <td>Menambahkan <em>Classic Margherita Pizza</em> dan <em>Chicken Alfredo Pasta</em> ke favorit di Home</td>
+                  <td>Ikon hati berwarna merah dan badge di AppBar menunjukkan angka <code>2</code></td>
+                  <td>Kedua ikon hati berubah merah dan badge menampilkan <code>2</code></td>
+                  <td class="text-center"><span class="badge-pass">Sesuai</span></td>
+                </tr>
+                <tr>
+                  <td class="text-center">2</td>
+                  <td>Membuka halaman Detail <em>Classic Margherita Pizza</em></td>
+                  <td>Ikon hati pada AppBar halaman Detail dalam keadaan terisi</td>
+                  <td>Ikon favorit di AppBar <code>DetailPage</code> tampil terisi</td>
+                  <td class="text-center"><span class="badge-pass">Sesuai</span></td>
+                </tr>
+                <tr>
+                  <td class="text-center">3</td>
+                  <td>Membatalkan favorit Margherita dari Detail lalu kembali ke Home</td>
+                  <td>Ikon hati Margherita kosong dan badge menjadi <code>1</code></td>
+                  <td>Hati Margherita kembali kosong dan badge AppBar bernilai <code>1</code></td>
+                  <td class="text-center"><span class="badge-pass">Sesuai</span></td>
+                </tr>
+                <tr>
+                  <td class="text-center">4</td>
+                  <td>Membuka <code>FavoritePage</code> lewat tombol badge di AppBar</td>
+                  <td>Hanya <em>Chicken Alfredo Pasta</em> yang tampil pada daftar favorit</td>
+                  <td>Halaman Favorit Saya hanya menampilkan <em>Chicken Alfredo Pasta</em></td>
+                  <td class="text-center"><span class="badge-pass">Sesuai</span></td>
+                </tr>
+                <tr>
+                  <td class="text-center">5</td>
+                  <td>Menghapus <em>Chicken Alfredo Pasta</em> dari Favorit lalu kembali</td>
+                  <td>Muncul pesan empty state <em>"Belum ada resep favorit"</em> dan badge hilang</td>
+                  <td>Pesan empty state tampil dan badge hilang dari AppBar Home</td>
+                  <td class="text-center"><span class="badge-pass">Sesuai</span></td>
+                </tr>
+                <tr>
+                  <td class="text-center">6</td>
+                  <td>Mengubah porsi menjadi <code>2</code>, kembali ke Home, lalu membuka ulang resep yang sama</td>
+                  <td>Porsi kembali ke nilai awal karena state lokal dibuang saat halaman ditutup</td>
+                  <td>Porsi Margherita kembali ke nilai awal <code>4</code> (<code>1200 kkal</code>)</td>
+                  <td class="text-center"><span class="badge-pass">Sesuai</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="row g-3 mt-3">
+            <div class="col-md-4 col-sm-6">
+              <figure class="laprak6-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_6/checkpoint/05_01_checkpoint2_home_badge2.png" alt="Skenario 1 / Checkpoint 2: HomePage badge bernilai 2" />
+                <figcaption>Skenario 1 (CP2): Margherita &amp; Alfredo favorit, badge bernilai <code>2</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-4 col-sm-6">
+              <figure class="laprak6-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_6/checkpoint/05_02_checkpoint2_detail_favorite.png" alt="Skenario 2 / Checkpoint 2: DetailPage dengan ikon hati terisi" />
+                <figcaption>Skenario 2 (CP2): Detail Margherita dengan ikon hati terisi.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-4 col-sm-6">
+              <figure class="laprak6-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_6/checkpoint/05_04_scenario3_badge1.png" alt="Skenario 3: Kembali ke Home setelah unfavorite Margherita, badge 1" />
+                <figcaption>Skenario 3: Margherita dibatalkan, badge menjadi <code>1</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-4 col-sm-6">
+              <figure class="laprak6-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_6/checkpoint/05_03_checkpoint2_favorite_list.png" alt="Skenario 4 / Checkpoint 2: FavoritePage hanya menampilkan Alfredo" />
+                <figcaption>Skenario 4 (CP2): Halaman Favorit hanya menampilkan Alfredo.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-4 col-sm-6">
+              <figure class="laprak6-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_6/checkpoint/05_05_scenario5_empty_favorite.png" alt="Skenario 5: Daftar favorit kosong menampilkan pesan empty state" />
+                <figcaption>Skenario 5: Alfredo dihapus, muncul pesan empty state.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-4 col-sm-6">
+              <figure class="laprak6-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_6/checkpoint/05_06_scenario6_servings_reset.png" alt="Skenario 6: Porsi Margherita kembali ke nilai awal 4 (1200 kkal)" />
+                <figcaption>Skenario 6: Porsi Margherita kembali ke nilai awal 4 (1200 kkal).</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- H. LATIHAN 1 — TEMA GELAP DAN TERANG -->
+      <h2 class="section-title">H. Latihan 1 — Tema Gelap dan Terang</h2>
+      <div class="step-card">
+        <div class="step-body">
+          <p>
+            Pada Latihan 1 ditambahkan fitur pengaturan tema aplikasi secara global menggunakan <code>ThemeProvider</code> pada <code>lib/providers/theme_provider.dart</code>. Class <code>ThemeProvider</code> meng-extend <code>ChangeNotifier</code> dengan field privat <code>ThemeMode _mode = ThemeMode.light;</code>, getter <code>mode</code> dan <code>isDark</code>, serta method <code>setDark(bool value)</code> yang memperbarui <code>_mode</code> dan memanggil <code>notifyListeners()</code>.
+          </p>
+          <p>
+            <code>ThemeProvider</code> didaftarkan di dalam <code>MultiProvider</code> pada <code>lib/main.dart</code> bersama <code>FavoriteProvider</code>. Di <code>MaterialApp</code> ditambahkan properti <code>theme</code>, <code>darkTheme</code> (dengan <code>brightness: Brightness.dark</code>), dan <code>themeMode: context.watch&lt;ThemeProvider&gt;().mode</code> dengan tetap mempertahankan <code>IdentityFooter</code> pada <code>builder</code>. Selanjutnya dibuat <code>lib/pages/settings_page.dart</code> berisi <code>SwitchListTile</code> berlabel <strong>"Mode gelap"</strong> yang dihubungkan ke tombol ikon <code>Icons.settings</code> pada <code>AppBar</code> <code>HomePage</code>.
+          </p>
+
+          <div class="row g-3 mt-2">
+            <div class="col-md-6">
+              <figure class="laprak6-figure">
+                <img src="img/imglaprak/laprak_AppMob_6/latihan_1/06_01_theme_provider.png" alt="Kode lib/providers/theme_provider.dart" />
+                <figcaption>Kode <code>lib/providers/theme_provider.dart</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak6-figure">
+                <img src="img/imglaprak/laprak_AppMob_6/latihan_1/06_02_settings_page.png" alt="Kode lib/pages/settings_page.dart dengan SwitchListTile" />
+                <figcaption>Kode <code>lib/pages/settings_page.dart</code> berisi <code>SwitchListTile</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak6-figure">
+                <img src="img/imglaprak/laprak_AppMob_6/latihan_1/06_03_main_theme_configuration.png" alt="Konfigurasi theme, darkTheme, themeMode dan MultiProvider pada main.dart" />
+                <figcaption>Registrasi <code>ThemeProvider</code> dan konfigurasi <code>MaterialApp</code> pada <code>lib/main.dart</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="laprak6-figure">
+                <img src="img/imglaprak/laprak_AppMob_6/latihan_1/06_04_home_settings_button.png" alt="Penambahan tombol ikon Pengaturan pada AppBar HomePage" />
+                <figcaption>Penambahan tombol ikon Pengaturan di <code>AppBar</code> <code>HomePage</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-4">
+              <figure class="laprak6-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_6/latihan_1/06_05_light_mode_result.png" alt="Tampilan ResepKu dalam Light Mode" />
+                <figcaption>Aplikasi dalam mode terang (<em>Light Mode</em>).</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-4">
+              <figure class="laprak6-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_6/latihan_1/06_06_settings_switch.png" alt="Halaman Pengaturan saat SwitchListTile Mode gelap diaktifkan" />
+                <figcaption>Aktivasi switch <em>Mode gelap</em> di <code>SettingsPage</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-4">
+              <figure class="laprak6-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_6/latihan_1/06_07_dark_mode_result.png" alt="Tampilan ResepKu berubah ke Dark Mode secara menyeluruh" />
+                <figcaption>Seluruh tampilan aplikasi beralih ke <em>Dark Mode</em>.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- I. LATIHAN 2 — MENGHAPUS SEMUA FAVORIT -->
+      <h2 class="section-title">I. Latihan 2 — Menghapus Semua Favorit</h2>
+      <div class="step-card">
+        <div class="step-body">
+          <p>
+            Pada Latihan 2 ditambahkan aksi <strong>"Hapus semua"</strong> (<code>Icons.delete_sweep</code>) pada <code>AppBar</code> <code>FavoritePage</code>. Status aktif/nonaktif tombol dikontrol dengan <code>final hasItems = context.select&lt;FavoriteProvider, bool&gt;((f) =&gt; f.count &gt; 0);</code> serta properti <code>onPressed: hasItems ? () =&gt; _confirmClear(context) : null</code>, sehingga tombol otomatis nonaktif apabila daftar favorit kosong.
+          </p>
+          <p>
+            Ketika tombol aktif ditekan, method <code>_confirmClear(BuildContext context)</code> menampilkan <code>AlertDialog</code> berjudul <em>"Hapus semua favorit?"</em> dengan pilihan <strong>Batal</strong> dan <strong>Hapus</strong>. Hanya jika pengguna memilih <strong>Hapus</strong> (<code>ok == true &amp;&amp; context.mounted</code>), aplikasi memanggil <code>context.read&lt;FavoriteProvider&gt;().clear()</code> yang mengosongkan <code>_items</code>, memanggil <code>notifyListeners()</code>, dan menampilkan kembali pesan empty state.
+          </p>
+
+          <div class="row g-3 mt-2">
+            <div class="col-md-4">
+              <figure class="laprak6-figure">
+                <img src="img/imglaprak/laprak_AppMob_6/latihan_2/07_01_clear_all_button.png" alt="Kode tombol Hapus semua pada AppBar FavoritePage" />
+                <figcaption>Tombol <code>Hapus semua</code> dengan kontrol <code>hasItems</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-4">
+              <figure class="laprak6-figure">
+                <img src="img/imglaprak/laprak_AppMob_6/latihan_2/07_02_alert_dialog_code.png" alt="Kode method _confirmClear dengan AlertDialog konfirmasi" />
+                <figcaption>Dialog konfirmasi <code>AlertDialog</code> di <code>_confirmClear()</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-4">
+              <figure class="laprak6-figure">
+                <img src="img/imglaprak/laprak_AppMob_6/latihan_2/07_03_clear_provider_method.png" alt="Method clear dan notifyListeners pada FavoriteProvider" />
+                <figcaption>Method <code>clear()</code> pada <code>FavoriteProvider</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-3 col-sm-6">
+              <figure class="laprak6-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_6/latihan_2/07_04_clear_all_dialog.png" alt="AlertDialog konfirmasi Hapus semua favorit?" />
+                <figcaption>Munculnya <code>AlertDialog</code> konfirmasi.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-3 col-sm-6">
+              <figure class="laprak6-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_6/latihan_2/07_05_cancel_clear_all.png" alt="Setelah memilih Batal daftar favorit tetap dipertahankan" />
+                <figcaption>Jika memilih <em>Batal</em>, daftar favorit tetap ada.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-3 col-sm-6">
+              <figure class="laprak6-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_6/latihan_2/07_06_clear_all_result.png" alt="Setelah memilih Hapus daftar menjadi kosong dengan pesan empty state" />
+                <figcaption>Jika memilih <em>Hapus</em>, semua favorit terhapus.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-3 col-sm-6">
+              <figure class="laprak6-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_6/latihan_2/07_07_disabled_clear_button.png" alt="Tombol Hapus semua nonaktif saat daftar favorit kosong" />
+                <figcaption>Tombol <code>Hapus semua</code> nonaktif saat kosong.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- J. PERTANYAAN ANALISIS -->
+      <h2 class="section-title">J. Pertanyaan Analisis</h2>
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">1</div>
+          <h3 class="step-title">Keterbatasan State Lokal pada Eksperimen Favorit (Bagian B.2)</h3>
+        </div>
+        <div class="step-body">
+          <p>
+            Pada eksperimen Bagian B, ikon hati memang berubah saat ditekan karena <code>RecipeTile</code> dijadikan <code>StatefulWidget</code> yang memanggil <code>setState()</code> untuk membalikkan field privat <code>_isFavorite</code> di dalam <code>_RecipeTileState</code>. Namun, jumlah favorit tidak dapat ditampilkan di judul <code>AppBar</code> <code>HomePage</code> karena <code>_isFavorite</code> terenkapsulasi di masing-masing child tile dan aliran data Flutter berjalan satu arah dari parent ke child, bukan sebaliknya. Selain itu, saat membuka <code>DetailPage</code> melalui <code>Navigator.push</code>, halaman detail berada pada route terpisah yang tidak memiliki akses ke state lokal tile di <code>HomePage</code> sehingga tidak otomatis mengetahui ataupun menyinkronkan status favorit.
+          </p>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">2</div>
+          <h3 class="step-title">Alasan Jumlah Porsi Tetap Menggunakan setState() dan Tidak Dimasukkan ke Provider</h3>
+        </div>
+        <div class="step-body">
+          <p>
+            Jumlah porsi (<code>_servings</code>) merupakan <em>ephemeral state</em> yang hanya dibutuhkan secara lokal di dalam <code>DetailPage</code> dan tidak digunakan oleh <code>HomePage</code>, <code>FavoriteBadgeButton</code>, maupun <code>FavoritePage</code>. Sesuai hasil Skenario 6 Langkah C.7, ketika pengguna mengubah porsi Margherita menjadi <code>2</code>, kembali ke Home, lalu membuka ulang resep tersebut, porsi kembali ke nilai awal resep (<code>4</code> porsi, <code>1200 kkal</code>). Hal ini terjadi karena saat <code>DetailPage</code> ditutup dengan <code>Navigator.pop</code>, objek <code>_DetailPageState</code> dihapus dari widget tree dan diinisialisasi ulang melalui <code>initState()</code> ketika dibuka lagi—perilaku yang tepat agar kalkulator porsi sementara tidak membebani state global.
+          </p>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">3</div>
+          <h3 class="step-title">Dampak Memindahkan ChangeNotifierProvider ke Dalam HomePage</h3>
+        </div>
+        <div class="step-body">
+          <p>
+            Jika <code>ChangeNotifierProvider</code> dipindahkan dari <code>main.dart</code> ke dalam <code>HomePage</code> (membungkus <code>Scaffold</code>), maka ketika <code>FavoritePage</code> dibuka lewat tombol badge di <code>AppBar</code> (atau saat <code>DetailPage</code> dibuka), aplikasi akan melempar <strong><code>ProviderNotFoundException</code></strong>. Dalam widget tree Flutter, <code>Navigator</code> berada di dalam <code>MaterialApp</code>, sedangkan <code>HomePage</code> dan route baru seperti <code>FavoritePage</code> atau <code>DetailPage</code> berstatus sebagai saudara (<em>sibling</em>) di bawah <code>Navigator</code>. Karena pencarian <code>Provider</code> menelusuri pohon ke atas dari <code>BuildContext</code> route tujuan ke <code>Navigator</code> lalu <code>MaterialApp</code>, provider yang diletakkan di dalam <code>HomePage</code> tidak pernah dilewati. Oleh sebab itu, <code>MultiProvider</code> wajib dipasang di atas <code>MaterialApp</code> pada <code>main.dart</code>.
+          </p>
+        </div>
+      </div>
+
+      <!-- K. VALIDASI AKHIR & KESIMPULAN -->
+      <h2 class="section-title">K. Validasi Akhir dan Kesimpulan</h2>
+      <div class="step-card">
+        <div class="step-body">
+          <p>
+            Pada validasi akhir, pengecekan kode menggunakan perintah <code>flutter analyze</code> menghasilkan status <strong><code>No issues found!</code></strong> tanpa error maupun warning, dan seluruh fitur pada aplikasi final ResepKu (daftar resep, badge favorit, halaman favorit dengan konfirmasi hapus semua, pengaturan tema terang/gelap, serta footer identitas mahasiswa) berjalan konsisten.
+          </p>
+
+          <div class="row g-3 mt-2 mb-4">
+            <div class="col-12">
+              <figure class="laprak6-figure">
+                <img src="img/imglaprak/laprak_AppMob_6/validasi/08_01_flutter_analyze.png" alt="Output perintah flutter analyze menunjukkan No issues found!" />
+                <figcaption>Hasil akhir analisis statis menggunakan <code>flutter analyze</code>: <em>No issues found!</em></figcaption>
+              </figure>
+            </div>
+            <div class="col-md-4">
+              <figure class="laprak6-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_6/validasi/08_02_final_home_page.png" alt="Tampilan final HomePage ResepKu dengan badge favorit dan tombol pengaturan" />
+                <figcaption>Tampilan akhir <code>HomePage</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-4">
+              <figure class="laprak6-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_6/validasi/08_03_final_favorite_page.png" alt="Tampilan final FavoritePage dengan daftar favorit dan tombol Hapus semua" />
+                <figcaption>Tampilan akhir <code>FavoritePage</code>.</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-4">
+              <figure class="laprak6-figure mobile-shot">
+                <img src="img/imglaprak/laprak_AppMob_6/validasi/08_04_final_settings_page.png" alt="Tampilan final SettingsPage dengan SwitchListTile dan footer" />
+                <figcaption>Tampilan akhir <code>SettingsPage</code>.</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="callout-box">
+            <h4 class="h5 fw-bold mb-2" style="color: #dbc2a6;">Kesimpulan</h4>
+            <p class="mb-2">
+              Melalui pengembangan aplikasi <strong>ResepKu</strong>, praktikum ini menunjukkan bahwa pemilihan mekanisme <em>state management</em> di Flutter harus disesuaikan dengan cakupan kebutuhan datanya. <strong>State lokal</strong> menggunakan <code>StatefulWidget</code> dan <code>setState()</code> efektif untuk data yang hanya relevan pada satu widget atau halaman—seperti jumlah porsi dan kalkulasi kalori sementara pada <code>DetailPage</code> yang otomatis di-reset saat halaman ditutup.
+            </p>
+            <p class="mb-0">
+              Sebaliknya, data yang perlu dibaca dan dimodifikasi secara sinkron oleh banyak widget dan lintas halaman—seperti daftar resep favorit pada <code>FavoriteProvider</code> dan pengaturan tema pada <code>ThemeProvider</code>—harus diangkat menjadi <strong>state global</strong> menggunakan <code>ChangeNotifier</code> dan <code>MultiProvider</code> di atas <code>MaterialApp</code>, lalu diakses secara efisien melalui <code>context.watch</code>, <code>context.read</code>, dan <code>Consumer</code>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- L. SOURCE CODE -->
+      <h2 class="section-title">L. Source Code</h2>
+      <div class="step-card">
+        <div class="step-body">
+          <p>
+            Seluruh kode sumber aplikasi <strong>ResepKu</strong> (Modul 6) serta berkas analisis praktikum tersedia pada repository GitHub berikut (branch <code>main</code>):
+          </p>
+          <div class="mb-3">
+            <a href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu" target="_blank" rel="noopener noreferrer" class="btn-laporan ms-0">
+              <i class="bi bi-github"></i> Buka Repository: 2411533004_KelasB_AppMob_ResepKu
+            </a>
+          </div>
+
+          <div class="sub-section-title">Tautan Langsung Berkas Implementasi (Branch <code>main</code>)</div>
+          <div class="source-link-grid">
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/main/lib/main.dart" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-file-earmark-code"></i> <span>lib/main.dart</span>
+            </a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/main/lib/models/recipe.dart" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-file-earmark-code"></i> <span>lib/models/recipe.dart</span>
+            </a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/main/lib/data/dummy_recipes.dart" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-file-earmark-code"></i> <span>lib/data/dummy_recipes.dart</span>
+            </a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/main/lib/providers/favorite_provider.dart" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-file-earmark-code"></i> <span>lib/providers/favorite_provider.dart</span>
+            </a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/main/lib/providers/theme_provider.dart" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-file-earmark-code"></i> <span>lib/providers/theme_provider.dart</span>
+            </a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/main/lib/pages/home_page.dart" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-file-earmark-code"></i> <span>lib/pages/home_page.dart</span>
+            </a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/main/lib/pages/detail_page.dart" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-file-earmark-code"></i> <span>lib/pages/detail_page.dart</span>
+            </a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/main/lib/pages/favorite_page.dart" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-file-earmark-code"></i> <span>lib/pages/favorite_page.dart</span>
+            </a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/main/lib/pages/settings_page.dart" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-file-earmark-code"></i> <span>lib/pages/settings_page.dart</span>
+            </a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/main/lib/widgets/identity_footer.dart" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-file-earmark-code"></i> <span>lib/widgets/identity_footer.dart</span>
+            </a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/main/lib/widgets/recipe_tile.dart" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-file-earmark-code"></i> <span>lib/widgets/recipe_tile.dart</span>
+            </a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/main/lib/widgets/favorite_badge_button.dart" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-file-earmark-code"></i> <span>lib/widgets/favorite_badge_button.dart</span>
+            </a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/main/docs/analisis-praktikum.md" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-file-earmark-text"></i> <span>docs/analisis-praktikum.md</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigasi Bawah -->
+      <div class="text-center mt-4">
+        <a href="report.html" class="btn-laporan">
+          <i class="bi bi-arrow-left"></i> Kembali ke Katalog Report
+        </a>
+      </div>
+
+    </main>
+
+    <!-- Section Footer -->
+    <footer class="footer pb-3 text-center" style="background-color: #2b332b; border-top: 1px solid #414a37;">
+      <div class="container pt-4">
+        <div class="social-icons-footer mb-3">
+          <a href="https://www.linkedin.com/in/regi-heksa-462906320/"><i class="bi bi-linkedin" style="color: #dbc2a6;"></i></a>
+          <a href="https://github.com/Regi3051/"><i class="bi bi-github" style="color: #dbc2a6;"></i></a>
+          <a href="https://wa.me/+6281261265154"><i class="bi bi-whatsapp" style="color: #dbc2a6;"></i></a>
+          <a href="https://www.instagram.com/_kur00__/"><i class="bi bi-instagram" style="color: #dbc2a6;"></i></a>
+        </div>
+        <p style="color: #aeb4a2;"><small>© 2026 Regi Heksa Ananda. All rights reserved.</small></p>
+      </div>
+    </footer>
+    <!-- End of Section Footer -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <script src="admin_session.js"></script>
+  </body>
+</html>
