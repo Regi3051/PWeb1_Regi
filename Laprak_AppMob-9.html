@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
+
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      body {
+        background-color: #2b332b;
+        color: #dbc2a6;
+      }
+      .report-hero {
+        margin-top: 5rem;
+        padding: 3.5rem 0 2rem 0;
+        text-align: center;
+      }
+      .report-hero h1 {
+        font-weight: bold;
+        font-size: 2.3rem;
+        color: #dbc2a6;
+        line-height: 1.3;
+      }
+      .report-hero .badge {
+        background-color: #99744a;
+        color: #2b332b;
+        font-size: 0.9rem;
+        padding: 8px 16px;
+        border-radius: 20px;
+        margin-bottom: 15px;
+        font-weight: bold;
+      }
+      .report-hero p {
+        color: #aeb4a2;
+        margin-top: 10px;
+      }
+      .breadcrumb-laprak9 {
+        display: inline-flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        background-color: rgba(65, 74, 55, 0.7);
+        border: 1px solid #99744a;
+        border-radius: 25px;
+        padding: 6px 18px;
+        margin-bottom: 1.5rem;
+        font-size: 0.9rem;
+        color: #aeb4a2;
+      }
+      .breadcrumb-laprak9 a {
+        color: #dbc2a6;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .breadcrumb-laprak9 a:hover {
+        color: #99744a;
+        text-decoration: underline;
+      }
+      .content-wrapper {
+        max-width: 960px;
+        margin: 0 auto;
+        padding-bottom: 5rem;
+      }
+      .btn-laporan {
+        background-color: transparent;
+        color: #dbc2a6;
+        font-weight: bold;
+        border: 2px solid #99744a;
+        padding: 9px 22px;
+        border-radius: 25px;
+        transition: 0.3s;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin: 6px;
+      }
+      .btn-laporan:hover {
+        background-color: #99744a;
+        color: #2b332b;
+      }
+      .step-card {
+        background-color: #414a37;
+        border: 1px solid #99744a;
+        border-radius: 12px;
+        padding: 28px;
+        margin-bottom: 28px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      }
+      .step-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 18px;
+        border-bottom: 1px solid rgba(219, 194, 166, 0.2);
+        padding-bottom: 14px;
+      }
+      .step-number {
+        background-color: #99744a;
+        color: #2b332b;
+        min-width: 48px;
+        height: 36px;
+        padding: 0 10px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 20px;
+        font-weight: bold;
+        font-size: 0.92rem;
+        margin-right: 14px;
+      }
+      .step-title {
+        font-size: 1.25rem;
+        font-weight: bold;
+        color: #dbc2a6;
+        margin: 0;
+      }
+      .step-body {
+        color: #e0d5c1;
+        line-height: 1.75;
+      }
+      .step-body p {
+        margin-bottom: 14px;
+        text-align: justify;
+      }
+      .step-body ul, .step-body ol {
+        margin-bottom: 16px;
+        padding-left: 1.3rem;
+      }
+      .step-body li {
+        margin-bottom: 6px;
+      }
+      .step-body code {
+        background-color: rgba(43, 51, 43, 0.75);
+        color: #dbc2a6;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.9em;
+      }
+      .section-title {
+        font-weight: bold;
+        color: #dbc2a6;
+        margin-top: 42px;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #99744a;
+        padding-bottom: 10px;
+        font-size: 1.65rem;
+      }
+      .sub-section-title {
+        color: #dbc2a6;
+        font-weight: 700;
+        font-size: 1.15rem;
+        margin: 22px 0 12px 0;
+      }
+      .badge-bonus {
+        background-color: #99744a;
+        color: #2b332b;
+        font-size: 0.75rem;
+        padding: 4px 10px;
+        border-radius: 14px;
+        margin-left: 8px;
+        vertical-align: middle;
+        text-transform: uppercase;
+        font-weight: 700;
+      }
+      .req-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 10px;
+        margin-top: 18px;
+        text-align: left;
+      }
+      .req-item {
+        background-color: rgba(65, 74, 55, 0.85);
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        border-left: 3px solid #99744a;
+        color: #e0d5c1;
+      }
+      .req-item strong {
+        color: #dbc2a6;
+        display: block;
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .code-block-laprak9 {
+        background-color: #2b332b;
+        color: #e0d5c1;
+        border: 1px solid #99744a;
+        border-radius: 8px;
+        padding: 16px;
+        overflow-x: auto;
+        font-family: Consolas, 'Courier New', monospace;
+        font-size: 0.86rem;
+        line-height: 1.55;
+        margin: 14px 0;
+        text-align: left;
+      }
+      .laprak9-figure {
+        margin: 12px 0;
+        text-align: center;
+      }
+      .laprak9-figure img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        border: 2px solid #2b332b;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      }
+      .laprak9-figure.mobile-shot img {
+        max-width: 270px;
+        width: 100%;
+      }
+      .laprak9-figure figcaption {
+        margin-top: 7px;
+        font-size: 0.84rem;
+        font-style: italic;
+        color: #aeb4a2;
+      }
+      .table-laprak9 {
+        width: 100%;
+        color: #e0d5c1;
+        border-color: #99744a;
+        margin-top: 12px;
+      }
+      .table-laprak9 thead th {
+        background-color: #2b332b;
+        color: #dbc2a6;
+        border-color: #99744a;
+        font-weight: 700;
+      }
+      .table-laprak9 tbody td {
+        background-color: rgba(43, 51, 43, 0.45);
+        border-color: rgba(153, 116, 74, 0.45);
+        vertical-align: middle;
+      }
+      .badge-pass {
+        background-color: #2f6f4e;
+        color: #fff;
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        display: inline-block;
+      }
+      .badge-partial {
+        background-color: #99744a;
+        color: #2b332b;
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        display: inline-block;
+      }
+      .callout-box {
+        background-color: rgba(43, 51, 43, 0.65);
+        border-left: 4px solid #99744a;
+        border-radius: 6px;
+        padding: 14px 18px;
+        margin: 16px 0;
+        color: #e0d5c1;
+      }
+      .callout-warning {
+        background-color: rgba(153, 116, 74, 0.18);
+        border-left: 4px solid #dbc2a6;
+        border-radius: 6px;
+        padding: 14px 18px;
+        margin: 16px 0;
+        color: #f0e3d0;
+      }
+      .source-link-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 10px;
+        margin-top: 16px;
+      }
+      .source-file-link {
+        background-color: rgba(43, 51, 43, 0.7);
+        border: 1px solid #99744a;
+        border-radius: 8px;
+        padding: 10px 14px;
+        color: #dbc2a6;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.88rem;
+        transition: 0.2s;
+      }
+      .source-file-link:hover {
+        background-color: #99744a;
+        color: #2b332b;
+      }
+      @media (max-width: 768px) {
+        .report-hero h1 { font-size: 1.7rem; }
+        .step-card { padding: 20px 16px; }
+        .btn-laporan { width: 100%; margin: 6px 0; }
+      }
+    </style>
+    <title>Laporan Praktikum 9 - Aplikasi Mobile - Portfolio Regi</title>
+  </head>
+
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar fixed-top navbar-expand-lg navbar-dark bg-dark shadow">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">Regi Heksa</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link px-lg-4" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link px-lg-4" href="about.html">About Me</a></li>
+            <li class="nav-item"><a class="nav-link px-lg-4" href="portofolio.html">Portfolio</a></li>
+            <li class="nav-item"><a class="nav-link active px-lg-4" aria-current="page" href="report.html">Report</a></li>
+            <li class="nav-item"><a class="nav-link px-lg-4" href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <!-- End Navbar -->
+
+    <!-- Hero Section -->
+    <section class="report-hero container">
+      <div>
+        <nav aria-label="breadcrumb" class="breadcrumb-laprak9">
+          <a href="report.html">Report</a>
+          <span>&gt;</span>
+          <span>Praktikum Aplikasi Mobile</span>
+          <span>&gt;</span>
+          <strong>Praktikum 9</strong>
+        </nav>
+      </div>
+      <div>
+        <span class="badge">Modul Praktikum 9 &bull; DIF61145 &bull; Branch: praktikum9</span>
+      </div>
+      <h1>Laporan Praktikum 9 — Local Storage dan Database pada ResepKu</h1>
+      <p><i class="bi bi-person me-1"></i> Regi Heksa Ananda (2411533004)</p>
+
+      <div class="mt-3 d-flex justify-content-center flex-wrap">
+        <a href="report.html" class="btn-laporan"><i class="bi bi-arrow-left"></i> Kembali ke Report</a>
+        <a href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/tree/praktikum9" target="_blank" rel="noopener noreferrer" class="btn-laporan">
+          <i class="bi bi-github"></i> Source Code (Branch praktikum9)
+        </a>
+      </div>
+
+      <!-- Metadata Identitas Akademik -->
+      <div class="req-grid mt-4" style="max-width: 960px; margin-left: auto; margin-right: auto;">
+        <div class="req-item"><strong>Mata Kuliah</strong>Praktikum Aplikasi Mobile</div>
+        <div class="req-item"><strong>Kode Mata Kuliah</strong>DIF61145</div>
+        <div class="req-item"><strong>Modul &amp; Materi</strong>Praktikum 9 — Local Storage &amp; Database</div>
+        <div class="req-item"><strong>Dosen Pengampu</strong>Arifan Rahman, M.Kom.</div>
+        <div class="req-item"><strong>Departemen / Fakultas</strong>Informatika / FTI</div>
+        <div class="req-item"><strong>Universitas</strong>Universitas Andalas</div>
+        <div class="req-item"><strong>Mahasiswa</strong>Regi Heksa Ananda (2411533004)</div>
+      </div>
+    </section>
+
+    <!-- Content Area -->
+    <main class="container content-wrapper">
+
+      <!-- A. PENDAHULUAN -->
+      <h2 class="section-title">A. Pendahuluan</h2>
+      <div class="step-card">
+        <div class="step-body">
+          <p>
+            Modul Praktikum 9 melanjutkan aplikasi <strong>ResepKu</strong> dari Modul 8 dengan mengubah state yang sebelumnya hanya bertahan di memori menjadi <strong>penyimpanan lokal permanen</strong> di perangkat. Dua mekanisme penyimpanan diterapkan sesuai karakteristik datanya: <strong><code>SharedPreferencesAsync</code></strong> untuk preferensi sederhana bertipe <em>key–value</em> (mode gelap, tampilan grid, dan urutan favorit), serta <strong>SQLite (<code>sqflite</code>)</strong> untuk daftar resep favorit terstruktur lengkap dengan operasi CRUD, catatan pribadi, jumlah dimasak, dan migrasi skema bertahap.
+          </p>
+          <p>
+            Pemisahan kontrak <code>FavoriteStore</code> dari implementasi <code>FavoriteDatabase</code> memungkinkan pengujian otomatis berjalan cepat tanpa emulator menggunakan <code>MemoryFavoriteStore</code>, <code>InMemorySharedPreferencesAsync</code>, dan mesin SQLite nyata <code>sqflite_common_ffi</code>.
+          </p>
+        </div>
+      </div>
+
+      <!-- B. TUJUAN PRAKTIKUM -->
+      <h2 class="section-title">B. Tujuan Praktikum</h2>
+      <div class="step-card">
+        <div class="step-body">
+          <ol class="mb-0">
+            <li>Menyimpan dan membaca pengaturan aplikasi menggunakan <code>SharedPreferencesAsync</code>.</li>
+            <li>Membuat tabel SQLite dan menerapkan operasi Create, Read, dan Delete untuk favorit.</li>
+            <li>Menambahkan operasi Update berupa catatan pribadi dan melakukan migrasi tabel dari versi 1 ke versi 2 tanpa menghapus data.</li>
+            <li>Menguji kode penyimpanan tanpa emulator dengan <code>SharedPreferences</code> di memori dan <code>sqflite_common_ffi</code>.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- C. TOOLS DAN ENVIRONMENT -->
+      <h2 class="section-title">C. Tools dan Environment</h2>
+      <div class="step-card">
+        <div class="step-body">
+          <ul>
+            <li><strong>Flutter SDK &amp; Dart:</strong> Flutter <code>3.47.2</code> (channel stable), Dart <code>3.13.2</code>, VS Code.</li>
+            <li><strong>Dependencies Produksi:</strong> <code>shared_preferences: ^2.5.6</code>, <code>sqflite: ^2.4.8</code>, <code>path: ^1.9.1</code>, serta <code>provider</code>, <code>http</code>, dan <code>cached_network_image</code> dari modul sebelumnya.</li>
+            <li><strong>Dev Dependencies Pengujian:</strong> <code>sqflite_common_ffi: ^2.4.8</code> dan <code>shared_preferences_platform_interface: ^2.4.2</code>.</li>
+            <li><strong>Catatan Penting Platform &amp; Lingkungan Lokal:</strong> Plugin <code>sqflite</code> <strong>tidak mendukung Flutter Web</strong> sehingga pengujian aplikasi wajib dijalankan di Android. Pada mesin lokal, build APK debug Android Emulator tertahan oleh mismatch NDK (<code>30.0.16248370</code> terpasang, Gradle Flutter meminta <code>28.2.13676358</code>). Oleh karena itu, persistensi SQLite dan migrasi v1→v3 / v2→v3 diverifikasi secara nyata lewat <code>sqflite_common_ffi</code> (<code>flutter test</code>: <strong>+29 All tests passed!</strong>), sementara tangkapan layar UI dirender langsung oleh engine Flutter asli (<code>RepaintBoundary.toImage</code> resolusi <code>2&times;</code> / <code>720&times;1600 px</code>) lengkap dengan <code>IdentityFooter</code>. <em>(Catatan visual kecil: karakter emoji bintang pada <code>RecipeGridCard</code> muncul sebagai kotak fallback karena font Poppins di runner test tidak memuat font emoji sistem.)</em></li>
+          </ul>
+          <div class="row g-3 mt-2">
+            <div class="col-md-4"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/persiapan/01_01_flutter_version.png" alt="Output flutter --version" /><figcaption><code>flutter --version</code>.</figcaption></figure></div>
+            <div class="col-md-4"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/persiapan/01_02_flutter_doctor.png" alt="Output flutter doctor" /><figcaption><code>flutter doctor</code>.</figcaption></figure></div>
+            <div class="col-md-4"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/persiapan/01_03_git_branch.png" alt="Branch aktif praktikum9" /><figcaption>Branch <code>praktikum9</code>.</figcaption></figure></div>
+            <div class="col-md-4"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/persiapan/01_04_project_structure.png" alt="Struktur folder proyek ResepKu praktikum9" /><figcaption>Struktur project.</figcaption></figure></div>
+            <div class="col-md-4"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/persiapan/01_05_dependencies.png" alt="Dependencies pubspec.yaml Modul 9" /><figcaption>Dependencies <code>pubspec.yaml</code>.</figcaption></figure></div>
+            <div class="col-md-4"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/persiapan/01_06_commit_history.png" alt="Riwayat commit branch praktikum9" /><figcaption>Riwayat commit <code>praktikum9</code>.</figcaption></figure></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- D. STRUKTUR PROJECT -->
+      <h2 class="section-title">D. Struktur Project (Branch <code>praktikum9</code>)</h2>
+      <div class="step-card">
+        <div class="step-body">
+          <p>Struktur aktual branch <code>praktikum9</code>. Perhatikan bahwa <code>lib/providers/theme_provider.dart</code> telah <strong>dihapus</strong> dan digantikan oleh <code>SettingsProvider</code>:</p>
+          <pre class="code-block-laprak9">2411533004_KelasB_AppMob_ResepKu/  (branch: praktikum9)
+├── lib/
+│   ├── main.dart *                     (async: load Settings &amp; Favorites sebelum runApp)
+│   ├── data/
+│   │   └── favorite_database.dart +    (FavoriteStore &amp; FavoriteDatabase v3)
+│   ├── models/
+│   │   ├── favorite.dart +             (recipe, savedAt, note, cookedCount)
+│   │   └── recipe.dart *               (fromJson &amp; toJson)
+│   ├── providers/
+│   │   ├── favorite_provider.dart *    (memakai FavoriteStore)
+│   │   └── settings_provider.dart +    (menggantikan ThemeProvider)
+│   ├── services/
+│   │   └── recipe_service.dart
+│   ├── pages/
+│   │   ├── home_page.dart *            (grid dari SettingsProvider, Flexible judul)
+│   │   ├── favorite_page.dart *        (catatan, sort, Dimasak, Dismissible)
+│   │   ├── settings_page.dart *        (Mode gelap, Grid, Hapus semua favorit)
+│   │   ├── detail_page.dart
+│   │   ├── add_recipe_page.dart
+│   │   └── search_page.dart
+│   └── widgets/                        (error_view, favorite_badge_button, identity_footer, ...)
+├── test/
+│   ├── fakes.dart +                    (MemoryFavoriteStore, sampleFavorite)
+│   ├── fixtures.dart
+│   ├── favorite_database_test.dart +   (sqflite_common_ffi &amp; migrasi v1→v3, v2→v3)
+│   ├── settings_provider_test.dart +   (InMemorySharedPreferencesAsync)
+│   ├── recipe_service_test.dart
+│   └── widget_test.dart *              (DI MemoryFavoriteStore &amp; SettingsProvider)
+├── docs/                               (observasi, migrasi, hasil uji, analisis)
+└── pubspec.yaml *</pre>
+        </div>
+      </div>
+
+      <!-- E. BAGIAN A — SHAREDPREFERENCESASYNC -->
+      <h2 class="section-title">E. Bagian A — Pengaturan dengan <code>SharedPreferencesAsync</code></h2>
+      <div class="step-card">
+        <div class="step-header"><div class="step-number">A.1–A.7</div><h3 class="step-title"><code>SettingsProvider</code>, <code>main() async</code>, <code>HomePage</code>, <code>SettingsPage</code> &amp; Checkpoint 1</h3></div>
+        <div class="step-body">
+          <p>
+            <code>shared_preferences: ^2.5.6</code> dipasang sebagai plugin native. <code>SettingsProvider</code> (<code>lib/providers/settings_provider.dart</code>) mengelola kunci <code>keyGrid = 'is_grid'</code>, <code>keyDark = 'is_dark'</code>, dan (pada Latihan 1) <code>keyFavoriteSort = 'favorite_sort'</code>. Nilai disimpan di field memori sebagai cache agar <code>build()</code> tidak perlu <code>await</code>; method <code>setGrid()</code> dan <code>setDark()</code> memanggil <code>notifyListeners()</code> lebih dulu agar UI responsif, lalu menulis ke disk via <code>await _prefs.setBool(...)</code>.
+          </p>
+          <p>
+            Pada <code>lib/main.dart</code>, fungsi <code>main()</code> dibuat <code>async</code> dengan <code>WidgetsFlutterBinding.ensureInitialized()</code> dan memuat preferensi sebelum <code>runApp()</code> menggunakan <code>ChangeNotifierProvider.value</code> agar tema gelap maupun tampilan grid langsung aktif sejak frame pertama tanpa berkedip terang. <code>HomePage</code> membaca <code>settings.isGrid</code> (dan membungkus teks judul dengan <code>Flexible</code> agar 4 ikon AppBar muat di layar <code>360 dp</code>), sedangkan <code>SettingsPage</code> menyediakan <code>SwitchListTile</code> Mode gelap dan Tampilan grid beserta informasi persistensi.
+          </p>
+          <div class="row g-3">
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_a/02_01_shared_preferences_dependency.png" alt="Dependency shared_preferences" /><figcaption>Dependency <code>shared_preferences</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_a/02_02_settings_provider_keys.png" alt="Konstanta key di SettingsProvider" /><figcaption>Konstanta key <code>SettingsProvider</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_a/02_03_settings_provider_fields.png" alt="Field dan getter SettingsProvider" /><figcaption>Field &amp; getter cache.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_a/02_04_settings_provider_load.png" alt="Method load SettingsProvider" /><figcaption>Method <code>load()</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_a/02_05_settings_provider_set_grid.png" alt="Method setGrid" /><figcaption>Method <code>setGrid()</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_a/02_06_settings_provider_set_dark.png" alt="Method setDark" /><figcaption>Method <code>setDark()</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_a/02_07_main_async_initialization.png" alt="Inisialisasi main async dan ensureInitialized" /><figcaption><code>main() async</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_a/02_08_settings_load_before_runapp.png" alt="settings.load sebelum runApp" /><figcaption><code>load()</code> sebelum <code>runApp</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_a/02_09_main_multiprovider.png" alt="MultiProvider dengan ChangeNotifierProvider.value" /><figcaption><code>MultiProvider</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_a/02_10_materialapp_theme_mode.png" alt="themeMode dari SettingsProvider" /><figcaption><code>MaterialApp.themeMode</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_a/02_11_identity_footer_preserved.png" alt="IdentityFooter tetap di builder" /><figcaption><code>IdentityFooter</code> terjaga.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_a/02_12_home_grid_from_provider.png" alt="HomePage membaca settings.isGrid" /><figcaption>Grid dari <code>SettingsProvider</code>.</figcaption></figure></div>
+            <div class="col-md-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_a/02_13_settings_page_switches.png" alt="SwitchListTile Mode gelap dan Tampilan grid" /><figcaption>Kode <code>SettingsPage</code>.</figcaption></figure></div>
+            <div class="col-md-6"><figure class="laprak9-figure mobile-shot"><img src="img/imglaprak/laprak_AppMob_9/bagian_a/02_14_settings_page_result.png" alt="Tampilan SettingsPage awal" /><figcaption>Tampilan <code>SettingsPage</code>.</figcaption></figure></div>
+            <div class="col-md-3 col-sm-6"><figure class="laprak9-figure mobile-shot"><img src="img/imglaprak/laprak_AppMob_9/bagian_a/02_15_dark_mode_enabled.png" alt="Mode gelap diaktifkan" /><figcaption>Mode gelap aktif.</figcaption></figure></div>
+            <div class="col-md-3 col-sm-6"><figure class="laprak9-figure mobile-shot"><img src="img/imglaprak/laprak_AppMob_9/bagian_a/02_16_grid_mode_enabled.png" alt="Tampilan grid diaktifkan" /><figcaption>Mode grid aktif.</figcaption></figure></div>
+            <div class="col-md-3 col-sm-6"><figure class="laprak9-figure mobile-shot"><img src="img/imglaprak/laprak_AppMob_9/bagian_a/02_17_checkpoint1_settings.png" alt="Checkpoint 1 halaman Pengaturan" /><figcaption><strong>CP1:</strong> Pengaturan.</figcaption></figure></div>
+            <div class="col-md-3 col-sm-6"><figure class="laprak9-figure mobile-shot"><img src="img/imglaprak/laprak_AppMob_9/bagian_a/02_18_checkpoint1_after_reopen.png" alt="Checkpoint 1 Home mode gelap dan grid setelah dibuka ulang" /><figcaption><strong>CP1:</strong> Home reopen.</figcaption></figure></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- F. BAGIAN B — SQLITE VERSI 1 -->
+      <h2 class="section-title">F. Bagian B — Favorit Tersimpan di SQLite (Versi 1)</h2>
+      <div class="step-card">
+        <div class="step-header"><div class="step-number">B.1–B.10</div><h3 class="step-title"><code>Recipe.toJson</code>, <code>Favorite</code> v1, <code>FavoriteStore</code>, <code>FavoriteDatabase</code> v1 (<code>2907b48</code>) &amp; Checkpoint 2</h3></div>
+        <div class="step-body">
+          <p>
+            <code>sqflite: ^2.4.8</code> dan <code>path: ^1.9.1</code> ditambahkan ke <code>dependencies</code>. <code>Recipe.toJson()</code> mengubah objek resep lengkap menjadi <code>Map&lt;String, dynamic&gt;</code> agar bisa di-<code>jsonEncode</code> ke kolom <code>data</code>, sementara waktu simpan (<code>savedAt</code>) disimpan sebagai integer <code>millisecondsSinceEpoch</code>. Kontrak <code>FavoriteStore</code> memisahkan antarmuka CRUD dari implementasi SQLite <code>FavoriteDatabase</code> (file <code>resepku.db</code>, tabel <code>favorites</code> versi 1: <code>id INTEGER PRIMARY KEY</code>, <code>name</code>, <code>data</code>, <code>saved_at</code>; menggunakan <code>ConflictAlgorithm.replace</code> dan <code>whereArgs</code>).
+          </p>
+          <p>
+            <code>FavoriteProvider</code> kini menerima <code>FavoriteStore</code> lewat konstruktor (<em>dependency injection</em>), menyimpan cache <code>List&lt;Favorite&gt;</code> sebagai <code>UnmodifiableListView</code>, dan dimuat paralel di <code>main.dart</code> menggunakan <code>await Future.wait([settings.load(), favorites.load()])</code>.
+          </p>
+          <div class="row g-3">
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_b/03_01_sqflite_path_dependencies.png" alt="Dependency sqflite dan path" /><figcaption><code>sqflite</code> &amp; <code>path</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_b/03_02_recipe_to_json.png" alt="Method Recipe.toJson" /><figcaption><code>Recipe.toJson()</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_b/03_03_favorite_model.png" alt="Model Favorite v1" /><figcaption>Model <code>Favorite</code> v1.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_b/03_04_favorite_to_map.png" alt="Favorite.toMap v1" /><figcaption><code>toMap()</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_b/03_05_favorite_from_map.png" alt="Favorite.fromMap v1" /><figcaption><code>fromMap()</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_b/03_06_favorite_store_interface.png" alt="Kontrak abstract interface FavoriteStore" /><figcaption><code>FavoriteStore</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_b/03_07_favorite_database_configuration.png" alt="Konfigurasi FavoriteDatabase v1" /><figcaption>Konfigurasi DB v1.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_b/03_08_favorite_database_open.png" alt="Method _open SQLite" /><figcaption><code>_open()</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_b/03_09_favorite_database_on_create.png" alt="_onCreate tabel favorites v1" /><figcaption><code>_onCreate</code> v1.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_b/03_10_favorite_database_get_all.png" alt="Method getAll SQLite" /><figcaption><code>getAll()</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_b/03_11_favorite_database_insert.png" alt="Method insert ConflictAlgorithm.replace" /><figcaption><code>insert()</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_b/03_12_favorite_database_delete.png" alt="Method delete dengan whereArgs" /><figcaption><code>delete()</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_b/03_13_favorite_provider_constructor.png" alt="Konstruktor FavoriteProvider(this._store)" /><figcaption><code>FavoriteProvider</code> DI.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_b/03_14_favorite_provider_load.png" alt="Method load FavoriteProvider" /><figcaption><code>load()</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_b/03_15_favorite_provider_toggle.png" alt="Method toggle async FavoriteProvider" /><figcaption><code>toggle()</code> async.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_b/03_16_favorite_page_database.png" alt="FavoritePage memakai objek Favorite" /><figcaption><code>FavoritePage</code> DB.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_b/03_17_main_favorite_database.png" alt="Inisialisasi FavoriteDatabase di main.dart" /><figcaption><code>main.dart</code> + DB.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_b/03_18_main_future_wait.png" alt="Future.wait load settings dan favorites" /><figcaption><code>Future.wait</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure mobile-shot"><img src="img/imglaprak/laprak_AppMob_9/bagian_b/03_19_favorite_add_result.png" alt="Tambah favorit" /><figcaption>Tambah favorit.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure mobile-shot"><img src="img/imglaprak/laprak_AppMob_9/bagian_b/03_20_favorite_badge_result.png" alt="Badge favorit terupdate" /><figcaption>Badge favorit.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure mobile-shot"><img src="img/imglaprak/laprak_AppMob_9/bagian_b/03_21_favorite_persist_after_reopen.png" alt="Favorit tetap ada setelah reopen" /><figcaption>Persist saat reopen.</figcaption></figure></div>
+            <div class="col-md-6"><figure class="laprak9-figure mobile-shot"><img src="img/imglaprak/laprak_AppMob_9/bagian_b/03_22_favorite_page_persist.png" alt="FavoritePage dengan favorit tersimpan" /><figcaption><code>FavoritePage</code> tersimpan.</figcaption></figure></div>
+            <div class="col-md-6"><figure class="laprak9-figure mobile-shot"><img src="img/imglaprak/laprak_AppMob_9/bagian_b/03_23_checkpoint2_result.png" alt="Checkpoint 2 favorit di SQLite" /><figcaption><strong>Checkpoint 2:</strong> Favorit di SQLite.</figcaption></figure></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- G. BAGIAN C — CATATAN PRIBADI & MIGRASI VERSI 2 -->
+      <h2 class="section-title">G. Bagian C — Catatan Pribadi dan Migrasi ke Versi 2</h2>
+      <div class="step-card">
+        <div class="step-header"><div class="step-number">C.1–C.7</div><h3 class="step-title">Migrasi Tanpa Uninstall (<code>9365f88</code>), <code>_NoteDialog</code> &amp; Checkpoint 3</h3></div>
+        <div class="step-body">
+          <p>
+            Ketika database versi 1 sudah berisi data favorit pengguna, kolom baru <code>note</code> tidak boleh hanya ditambahkan di <code>onCreate</code> karena <code>onCreate</code> tidak dipanggil ulang untuk file database yang sudah ada. Oleh karena itu, <code>FavoriteDatabase._version</code> dinaikkan dari <code>1</code> ke <code>2</code>, callback <code>onUpgrade</code> ditambahkan dengan blok <code>if (oldVersion &lt; 2)</code> yang menjalankan <code>ALTER TABLE favorites ADD COLUMN note TEXT NOT NULL DEFAULT ''</code>, serta skema <code>_onCreate</code> diperbarui agar instalasi baru langsung memakai struktur terbaru.
+          </p>
+          <p>
+            Model <code>Favorite</code> dilengkapi field <code>note</code>, method <code>copyWith()</code>, dan pemetaan <code>toMap()</code>/<code>fromMap()</code>. <code>FavoriteProvider.updateNote()</code> memperbarui item di memori lalu memanggil <code>_store.updateNote(id, note)</code>. Pada <code>FavoritePage</code>, tombol edit catatan membuka <code>_NoteDialog</code> (<code>StatefulWidget</code> agar <code>TextEditingController</code> di-dispose aman) dengan guard <code>context.mounted</code>, sambil tetap mempertahankan <code>ListView.separated</code>, thumbnail <code>RecipeImage</code>, dan <code>Dismissible(key: ValueKey(recipe.id))</code> dari Modul 7.
+          </p>
+          <div class="row g-3">
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_c/04_01_favorite_model_note.png" alt="Field note pada Favorite" /><figcaption>Field <code>note</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_c/04_02_favorite_copywith.png" alt="Method copyWith Favorite" /><figcaption><code>copyWith()</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_c/04_03_favorite_to_map_note.png" alt="Kolom note di toMap" /><figcaption><code>toMap()</code> + <code>note</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_c/04_04_favorite_from_map_note.png" alt="Kolom note di fromMap" /><figcaption><code>fromMap()</code> + <code>note</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_c/04_05_favorite_store_update_note.png" alt="Kontrak updateNote di FavoriteStore" /><figcaption><code>FavoriteStore.updateNote</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_c/04_06_database_version2.png" alt="Konstanta _version = 2" /><figcaption><code>_version = 2</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_c/04_07_database_on_upgrade.png" alt="Callback onUpgrade" /><figcaption><code>onUpgrade</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_c/04_08_database_alter_table.png" alt="Perintah SQL ALTER TABLE ADD COLUMN note" /><figcaption><code>ALTER TABLE</code> <code>note</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_c/04_09_database_update_note.png" alt="Implementasi updateNote di FavoriteDatabase" /><figcaption><code>FavoriteDatabase.updateNote</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_c/04_10_favorite_provider_update_note.png" alt="updateNote di FavoriteProvider" /><figcaption><code>FavoriteProvider.updateNote</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_c/04_11_note_dialog.png" alt="Kode _NoteDialog" /><figcaption><code>_NoteDialog</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_c/04_12_note_controller_dispose.png" alt="Dispose TextEditingController di _NoteDialog" /><figcaption><code>dispose()</code> controller.</figcaption></figure></div>
+            <div class="col-md-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_c/04_13_favorite_page_note.png" alt="FavoritePage dengan tombol catatan" /><figcaption><code>FavoritePage</code> + catatan.</figcaption></figure></div>
+            <div class="col-md-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_c/04_14_favorite_separated_dismissible.png" alt="ListView.separated dan Dismissible dipertahankan" /><figcaption><code>ListView.separated</code> + <code>Dismissible</code>.</figcaption></figure></div>
+            <div class="col-md-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_c/04_15_version1_database_code.png" alt="Perbandingan kode database v1" /><figcaption>Skema historis v1 (<code>2907b48</code>).</figcaption></figure></div>
+            <div class="col-md-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_c/04_16_version2_migration_code.png" alt="Perbandingan kode migrasi v2" /><figcaption>Migrasi historis v2 (<code>9365f88</code>).</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure mobile-shot"><img src="img/imglaprak/laprak_AppMob_9/bagian_c/04_17_migration_old_data_preserved.png" alt="Data lama tetap tersedia pasca migrasi" /><figcaption>Data lama terjaga.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure mobile-shot"><img src="img/imglaprak/laprak_AppMob_9/bagian_c/04_18_migration_default_note.png" alt="Subtitle Belum ada catatan pada favorit lama" /><figcaption>Default <em>Belum ada catatan</em>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure mobile-shot"><img src="img/imglaprak/laprak_AppMob_9/bagian_c/04_19_note_dialog_result.png" alt="Dialog catatan pribadi" /><figcaption>Dialog catatan.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure mobile-shot"><img src="img/imglaprak/laprak_AppMob_9/bagian_c/04_20_note_input_result.png" alt="Input teks catatan Kurangi garam" /><figcaption>Input catatan.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure mobile-shot"><img src="img/imglaprak/laprak_AppMob_9/bagian_c/04_21_note_saved_result.png" alt="Catatan tersimpan pada FavoritePage" /><figcaption>Catatan tersimpan.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure mobile-shot"><img src="img/imglaprak/laprak_AppMob_9/bagian_c/04_22_note_persist_after_reopen.png" alt="Catatan tetap ada setelah reopen" /><figcaption>Persist setelah reopen.</figcaption></figure></div>
+            <div class="col-12"><figure class="laprak9-figure mobile-shot"><img src="img/imglaprak/laprak_AppMob_9/bagian_c/04_23_checkpoint3_result.png" alt="Checkpoint 3 migrasi dan catatan tersimpan" /><figcaption><strong>Checkpoint 3:</strong> Migrasi v2 &amp; catatan tersimpan.</figcaption></figure></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- H. BAGIAN D — PENGUJIAN TANPA EMULATOR -->
+      <h2 class="section-title">H. Bagian D — Pengujian Tanpa Emulator (<code>flutter test</code>)</h2>
+      <div class="step-card">
+        <div class="step-body">
+          <p>
+            Pengujian otomatis dilakukan menggunakan <code>MemoryFavoriteStore</code> (<code>test/fakes.dart</code>), <code>InMemorySharedPreferencesAsync</code> (<code>shared_preferences_platform_interface</code>), dan mesin SQLite desktop <code>sqflite_common_ffi</code> (<code>inMemoryDatabasePath</code> untuk CRUD serta file sementara untuk uji migrasi nyata v1→v3 dan v2→v3). Hasil eksekusi <code>flutter test</code> pada keempat file pengujian (<code>recipe_service_test.dart</code>, <code>settings_provider_test.dart</code>, <code>favorite_database_test.dart</code>, dan <code>widget_test.dart</code>) mencatat <strong>29/29 All tests passed!</strong>
+          </p>
+          <div class="row g-3">
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_d/05_01_memory_favorite_store.png" alt="Kelas MemoryFavoriteStore" /><figcaption><code>MemoryFavoriteStore</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_d/05_02_fake_favorite_operations.png" alt="Operasi CRUD fake store" /><figcaption>Operasi CRUD fake.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_d/05_03_fake_sample_favorite.png" alt="Helper sampleFavorite" /><figcaption><code>sampleFavorite()</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_d/05_04_widget_test_imports.png" alt="Import widget_test.dart" /><figcaption>Import <code>widget_test</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_d/05_05_widget_test_build_app.png" alt="Helper buildApp DI" /><figcaption><code>buildApp()</code> DI.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_d/05_06_widget_test_preferences.png" alt="Test preferensi grid dan gelap" /><figcaption>Test preferensi.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_d/05_07_widget_test_saved_favorite.png" alt="Test favorit dan catatan tersimpan" /><figcaption>Test favorit &amp; catatan.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_d/05_08_settings_provider_test.png" alt="Setup settings_provider_test.dart" /><figcaption><code>settings_provider_test</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_d/05_09_settings_provider_reopen_test.png" alt="Test buka ulang SettingsProvider" /><figcaption>Test reopen settings.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_d/05_10_settings_provider_listener_test.png" alt="Test notifyListeners setDark" /><figcaption>Test listener.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_d/05_11_database_test_ffi_setup.png" alt="Setup sqfliteFfiInit" /><figcaption>Setup <code>sqflite_common_ffi</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_d/05_12_database_insert_read_test.png" alt="Test insert dan getAll" /><figcaption>Test insert/read.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_d/05_13_database_update_delete_test.png" alt="Test updateNote dan delete" /><figcaption>Test update/delete.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_d/05_14_database_migration_test.png" alt="Test migrasi database" /><figcaption>Test migrasi DB.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_d/05_15_database_delete_all_test.png" alt="Test deleteAll" /><figcaption>Test <code>deleteAll()</code>.</figcaption></figure></div>
+            <div class="col-12"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/bagian_d/05_16_flutter_test_output.png" alt="Output terminal flutter test lulus semua" /><figcaption>Output <code>flutter test</code>: <strong>+29: All tests passed!</strong></figcaption></figure></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- I. PENGUJIAN APLIKASI — 7 SKENARIO D.5 -->
+      <h2 class="section-title">I. Pengujian Aplikasi — Tujuh Skenario (Langkah D.5)</h2>
+      <div class="step-card">
+        <div class="step-body">
+          <div class="table-responsive">
+            <table class="table table-bordered table-laprak9">
+              <thead>
+                <tr>
+                  <th style="width: 44px;">No</th>
+                  <th>Skenario</th>
+                  <th>Hasil yang Diharapkan</th>
+                  <th>Status Otomatis (<code>flutter test</code>)</th>
+                  <th>Emulator Android</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="text-center">1</td><td>Dark Mode, tutup dan buka aplikasi</td><td>Aplikasi langsung tampil gelap</td><td class="text-center"><span class="badge-pass">Lulus</span></td><td class="text-center"><span class="badge-partial">Tertahan NDK</span></td></tr>
+                <tr><td class="text-center">2</td><td>Grid Mode, tutup dan buka aplikasi</td><td>Grid tetap aktif</td><td class="text-center"><span class="badge-pass">Lulus</span></td><td class="text-center"><span class="badge-partial">Tertahan NDK</span></td></tr>
+                <tr><td class="text-center">3</td><td>Dua favorit, tutup dan buka aplikasi</td><td>Ikon hati dan badge tetap</td><td class="text-center"><span class="badge-pass">Lulus</span></td><td class="text-center"><span class="badge-partial">Tertahan NDK</span></td></tr>
+                <tr><td class="text-center">4</td><td>Catatan pribadi, tutup dan buka aplikasi</td><td>Catatan tetap ada</td><td class="text-center"><span class="badge-pass">Lulus</span></td><td class="text-center"><span class="badge-partial">Tertahan NDK</span></td></tr>
+                <tr><td class="text-center">5</td><td>Membuka detail dari Favorit</td><td>Bahan dan langkah tampil</td><td class="text-center"><span class="badge-pass">Lulus</span></td><td class="text-center"><span class="badge-partial">Tertahan NDK</span></td></tr>
+                <tr><td class="text-center">6</td><td>Hapus favorit dari DetailPage</td><td>Item dan badge ikut diperbarui</td><td class="text-center"><span class="badge-pass">Lulus</span></td><td class="text-center"><span class="badge-partial">Tertahan NDK</span></td></tr>
+                <tr><td class="text-center">7</td><td>Mode pesawat dan halaman Favorit</td><td>Favorit tetap tampil (data lokal)</td><td class="text-center"><span class="badge-pass">Lulus (FFI/Fake)</span></td><td class="text-center"><span class="badge-partial">Tertahan NDK</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="row g-3 mt-2">
+            <div class="col-md-3 col-sm-6"><figure class="laprak9-figure mobile-shot"><img src="img/imglaprak/laprak_AppMob_9/pengujian_emulator/06_01_scenario1_dark_persist.png" alt="Skenario 1 Dark Mode persist" /><figcaption>Skenario 1: Dark persist.</figcaption></figure></div>
+            <div class="col-md-3 col-sm-6"><figure class="laprak9-figure mobile-shot"><img src="img/imglaprak/laprak_AppMob_9/pengujian_emulator/06_02_scenario2_grid_persist.png" alt="Skenario 2 Grid Mode persist" /><figcaption>Skenario 2: Grid persist.</figcaption></figure></div>
+            <div class="col-md-3 col-sm-6"><figure class="laprak9-figure mobile-shot"><img src="img/imglaprak/laprak_AppMob_9/pengujian_emulator/06_03_scenario3_favorite_persist.png" alt="Skenario 3 Favorit persist" /><figcaption>Skenario 3: Favorit persist.</figcaption></figure></div>
+            <div class="col-md-3 col-sm-6"><figure class="laprak9-figure mobile-shot"><img src="img/imglaprak/laprak_AppMob_9/pengujian_emulator/06_04_scenario4_note_persist.png" alt="Skenario 4 Catatan persist" /><figcaption>Skenario 4: Catatan persist.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure mobile-shot"><img src="img/imglaprak/laprak_AppMob_9/pengujian_emulator/06_05_scenario5_detail_from_favorite.png" alt="Skenario 5 Detail dari Favorit" /><figcaption>Skenario 5: Detail offline.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure mobile-shot"><img src="img/imglaprak/laprak_AppMob_9/pengujian_emulator/06_06_scenario6_remove_favorite.png" alt="Skenario 6 Hapus dari DetailPage" /><figcaption>Skenario 6: Hapus dari Detail.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure mobile-shot"><img src="img/imglaprak/laprak_AppMob_9/pengujian_emulator/06_07_scenario7_airplane_mode.png" alt="Skenario 7 Simulasi offline halaman Favorit" /><figcaption>Skenario 7: Simulasi offline.</figcaption></figure></div>
+            <div class="col-12"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/pengujian_emulator/06_08_d5_testing_table.png" alt="Tabel pengujian D.5" /><figcaption>Dokumentasi tabel pengujian D.5.</figcaption></figure></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- J. PERTANYAAN ANALISIS -->
+      <h2 class="section-title">J. Pertanyaan Analisis</h2>
+      <div class="step-card">
+        <div class="step-header"><div class="step-number">1</div><h3 class="step-title">Mengapa <code>SharedPreferencesAsync</code> untuk Pengaturan dan SQLite untuk Favorit?</h3></div>
+        <div class="step-body"><p><code>SharedPreferencesAsync</code> cocok untuk preferensi seperti mode gelap, tampilan grid, dan urutan favorit karena datanya berupa pasangan <em>key–value</em> kecil (<code>bool</code>/<code>String</code>) yang dibaca sekaligus saat aplikasi dibuka. Sebaliknya, daftar resep favorit berisi banyak baris terstruktur (JSON resep lengkap, waktu simpan, catatan, dan jumlah dimasak) yang membutuhkan pengurutan, pencarian per <code>id</code>, update kolom tertentu, penghapusan, dan migrasi skema sehingga paling tepat ditangani SQLite (<code>sqflite</code>).</p></div>
+      </div>
+      <div class="step-card">
+        <div class="step-header"><div class="step-number">2</div><h3 class="step-title">Kelebihan dan Risiko <code>notifyListeners()</code> Sebelum <code>await setBool</code></h3></div>
+        <div class="step-body"><p>Kelebihannya adalah antarmuka terasa instan (<em>optimistic UI update</em>) tanpa menunggu operasi I/O disk selesai. Risikonya, apabila penulisan ke disk gagal (misalnya penyimpanan penuh atau error platform), nilai di memori tidak sinkron dengan disk sehingga pilihan pengguna kembali ke nilai lama ketika aplikasi dibuka ulang tanpa peringatan error.</p></div>
+      </div>
+      <div class="step-card">
+        <div class="step-header"><div class="step-number">3</div><h3 class="step-title">Dampak Menambah Kolom <code>note</code> Hanya di <code>onCreate</code> Tanpa Menaikkan <code>_version</code></h3></div>
+        <div class="step-body"><p>Perangkat yang sudah memiliki file <code>resepku.db</code> versi 1 tidak akan memanggil <code>onCreate</code> maupun <code>onUpgrade</code>, sehingga kolom <code>note</code> tidak pernah terbentuk dan query baca/simpan catatan melempar <code>DatabaseException (no such column: note)</code>. Meminta pengguna meng-uninstall aplikasi bukanlah solusi yang baik karena seluruh favorit yang sudah tersimpan akan ikut terhapus permanen.</p></div>
+      </div>
+      <div class="step-card">
+        <div class="step-header"><div class="step-number">4</div><h3 class="step-title">Keuntungan <code>FavoriteStore</code> Dibanding Akses Langsung ke <code>FavoriteDatabase</code></h3></div>
+        <div class="step-body"><p>Dengan bergantung pada kontrak abstrak <code>FavoriteStore</code> (<em>dependency injection</em>), <code>FavoriteProvider</code> tidak terikat pada plugin native <code>sqflite</code>. Pada <code>test/widget_test.dart</code> (Langkah D.3), fungsi <code>buildApp()</code> dapat menyuntikkan <code>MemoryFavoriteStore</code> sehingga seluruh widget test (badge, catatan, sort, hapus semua, dan <em>Sudah dimasak</em>) berjalan cepat, terisolasi, dan deterministik tanpa emulator maupun file database asli.</p></div>
+      </div>
+      <div class="step-card">
+        <div class="step-header"><div class="step-number">5</div><h3 class="step-title">Bagian Aplikasi yang Tetap Berjalan Saat Mode Pesawat vs Membutuhkan Internet</h3></div>
+        <div class="step-body"><p>Bagian yang tetap berfungsi offline adalah pengaturan dari <code>SharedPreferencesAsync</code>, daftar favorit beserta catatan dan jumlah dimasak dari SQLite (termasuk edit catatan, <em>Sudah dimasak</em>, urutkan, dan hapus), serta teks detail resep yang dibuka dari Favorit karena JSON resep lengkap disimpan di kolom <code>data</code>. Bagian yang membutuhkan internet adalah pemuatan 50 resep baru di <code>HomePage</code>, pencarian server di <code>SearchPage</code>, operasi tulis API (<code>POST</code>/<code>PUT</code>/<code>DELETE</code>), dan unduhan foto baru yang belum ter-cache (akan tampil <code>placeholder.png</code>).</p></div>
+      </div>
+
+      <!-- K. LATIHAN 1 — URUTAN FAVORIT -->
+      <h2 class="section-title">K. Latihan 1 (Wajib) — Urutan Favorit yang Tersimpan</h2>
+      <div class="step-card">
+        <div class="step-body">
+          <p>
+            Enum <code>FavoriteSort { newest, name }</code> ditambahkan di <code>SettingsProvider</code> dengan kunci <code>favorite_sort</code>, disimpan via <code>setString(key, value.name)</code>, dan dipulihkan via <code>FavoriteSort.values.asNameMap()[sortName] ?? FavoriteSort.newest</code>. Di <code>FavoritePage</code>, <code>PopupMenuButton&lt;FavoriteSort&gt;</code> menyediakan opsi <strong>Terbaru disimpan</strong> dan <strong>Nama A–Z</strong> yang mengurutkan <strong>salinan list</strong> (<code>[...favorite.items]</code>) tanpa mengubah urutan data asli milik Provider.
+          </p>
+          <div class="row g-3">
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/latihan_1/07_01_favorite_sort_enum.png" alt="Enum FavoriteSort" /><figcaption>Enum <code>FavoriteSort</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/latihan_1/07_02_favorite_sort_settings.png" alt="Field dan setter sort di SettingsProvider" /><figcaption><code>SettingsProvider</code> sort.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/latihan_1/07_03_favorite_sort_persistence.png" alt="Persistensi favorite_sort" /><figcaption><code>asNameMap()</code> load.</figcaption></figure></div>
+            <div class="col-md-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/latihan_1/07_04_favorite_popup_menu.png" alt="PopupMenuButton urutan favorit" /><figcaption><code>PopupMenuButton</code>.</figcaption></figure></div>
+            <div class="col-md-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/latihan_1/07_05_favorite_sort_copy.png" alt="Pengurutan salinan list" /><figcaption>Sort salinan list.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure mobile-shot"><img src="img/imglaprak/laprak_AppMob_9/latihan_1/07_06_sort_newest_result.png" alt="Urutan Terbaru disimpan" /><figcaption>Terbaru disimpan.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure mobile-shot"><img src="img/imglaprak/laprak_AppMob_9/latihan_1/07_07_sort_name_result.png" alt="Urutan Nama A-Z" /><figcaption>Nama A–Z.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure mobile-shot"><img src="img/imglaprak/laprak_AppMob_9/latihan_1/07_08_sort_persist_after_reopen.png" alt="Urutan bertahan setelah reopen" /><figcaption>Persist saat reopen.</figcaption></figure></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- L. LATIHAN 2 — HAPUS SEMUA FAVORIT -->
+      <h2 class="section-title">L. Latihan 2 (Wajib) — Hapus Semua Favorit</h2>
+      <div class="step-card">
+        <div class="step-body">
+          <p>
+            Method <code>deleteAll()</code> ditambahkan ke kontrak <code>FavoriteStore</code>, <code>FavoriteDatabase</code> (<code>db.delete(_table)</code> tanpa <code>where</code>), dan <code>MemoryFavoriteStore</code>, serta <code>clear()</code> pada <code>FavoriteProvider</code>. Di <code>SettingsPage</code>, <code>ListTile</code> <strong>Hapus semua favorit</strong> menampilkan jumlah favorit tersimpan, membuka <code>AlertDialog</code> konfirmasi, memeriksa <code>context.mounted</code> setelah setiap <code>await</code>, lalu memunculkan <code>SnackBar</code> selesai.
+          </p>
+          <div class="row g-3">
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/latihan_2/08_01_store_delete_all.png" alt="FavoriteStore.deleteAll" /><figcaption><code>FavoriteStore.deleteAll</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/latihan_2/08_02_database_delete_all.png" alt="FavoriteDatabase.deleteAll" /><figcaption><code>db.delete(_table)</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/latihan_2/08_03_fake_delete_all.png" alt="MemoryFavoriteStore.deleteAll" /><figcaption>Fake <code>deleteAll()</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/latihan_2/08_04_provider_clear.png" alt="FavoriteProvider.clear" /><figcaption><code>FavoriteProvider.clear()</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/latihan_2/08_05_settings_delete_all_tile.png" alt="ListTile Hapus semua favorit" /><figcaption><code>ListTile</code> Settings.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/latihan_2/08_06_delete_all_dialog.png" alt="Kode AlertDialog konfirmasi hapus semua" /><figcaption><code>AlertDialog</code> kode.</figcaption></figure></div>
+            <div class="col-md-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/latihan_2/08_07_context_mounted.png" alt="Guard context.mounted" /><figcaption>Guard <code>context.mounted</code>.</figcaption></figure></div>
+            <div class="col-md-6"><figure class="laprak9-figure mobile-shot"><img src="img/imglaprak/laprak_AppMob_9/latihan_2/08_08_delete_all_confirm.png" alt="Tampilan dialog konfirmasi" /><figcaption>Dialog konfirmasi.</figcaption></figure></div>
+            <div class="col-md-3 col-sm-6"><figure class="laprak9-figure mobile-shot"><img src="img/imglaprak/laprak_AppMob_9/latihan_2/08_09_delete_all_cancel.png" alt="Hasil pilih Batal" /><figcaption>Pilih <em>Batal</em>.</figcaption></figure></div>
+            <div class="col-md-3 col-sm-6"><figure class="laprak9-figure mobile-shot"><img src="img/imglaprak/laprak_AppMob_9/latihan_2/08_10_delete_all_success.png" alt="SnackBar sukses hapus semua" /><figcaption><code>SnackBar</code> sukses.</figcaption></figure></div>
+            <div class="col-md-3 col-sm-6"><figure class="laprak9-figure mobile-shot"><img src="img/imglaprak/laprak_AppMob_9/latihan_2/08_11_delete_all_empty_state.png" alt="Empty state Favorit" /><figcaption>Empty state.</figcaption></figure></div>
+            <div class="col-md-3 col-sm-6"><figure class="laprak9-figure mobile-shot"><img src="img/imglaprak/laprak_AppMob_9/latihan_2/08_12_delete_all_persist.png" alt="Persist kosong setelah reopen" /><figcaption>Persist kosong.</figcaption></figure></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- M. LATIHAN 3 BONUS — MIGRASI VERSI 3 -->
+      <h2 class="section-title">M. Latihan 3 — Migrasi ke Versi 3 <span class="badge-bonus">Bonus • Selesai</span></h2>
+      <div class="step-card">
+        <div class="step-body">
+          <p>
+            Skema database dinaikkan ke <strong>versi 3</strong> (commit <code>262c16c</code>) dengan menambahkan kolom <code>cooked_count INTEGER NOT NULL DEFAULT 0</code> dan field <code>Favorite.cookedCount</code>. Blok <code>onUpgrade</code> ditulis <strong>berurutan</strong> (<code>if (oldVersion &lt; 2)</code> lalu <code>if (oldVersion &lt; 3)</code>, bukan <code>else if</code>) agar upgrade lompat versi <code>v1 → v3</code> maupun <code>v2 → v3</code> tidak kehilangan data lama. Operasi <code>incrementCooked(int id)</code> memakai <code>db.rawUpdate('UPDATE favorites SET cooked_count = cooked_count + 1 WHERE id = ?', [id])</code> secara atomik dan dihubungkan ke tombol <strong>Sudah dimasak</strong> pada <code>FavoritePage</code>.
+          </p>
+          <div class="row g-3">
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/latihan_3/09_01_favorite_cooked_count_model.png" alt="Field cookedCount di Favorite" /><figcaption>Field <code>cookedCount</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/latihan_3/09_02_database_version3.png" alt="Konstanta _version = 3" /><figcaption><code>_version = 3</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/latihan_3/09_03_migration_v3.png" alt="onUpgrade berurutan v1 ke v3" /><figcaption>Migrasi <code>v1/v2 → v3</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/latihan_3/09_04_increment_cooked_sql.png" alt="rawUpdate incrementCooked" /><figcaption><code>rawUpdate</code> atomik.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/latihan_3/09_05_provider_increment_cooked.png" alt="FavoriteProvider.incrementCooked" /><figcaption>Provider <code>incrementCooked</code>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/latihan_3/09_06_cooked_button.png" alt="Tombol Sudah dimasak di FavoritePage" /><figcaption>Tombol <em>Sudah dimasak</em>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure mobile-shot"><img src="img/imglaprak/laprak_AppMob_9/latihan_3/09_07_cooked_count_result.png" alt="Hasil Dimasak 1 kali" /><figcaption>Hasil <em>Dimasak 1 kali</em>.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure mobile-shot"><img src="img/imglaprak/laprak_AppMob_9/latihan_3/09_08_migration_v3_persist.png" alt="Persistensi cooked_count" /><figcaption>Persist pasca migrasi v3.</figcaption></figure></div>
+            <div class="col-md-4 col-sm-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/latihan_3/09_09_migration_v3_test.png" alt="Unit test migrasi v2 ke v3" /><figcaption>Unit test migrasi v3.</figcaption></figure></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- N. VALIDASI AKHIR & KESIMPULAN -->
+      <h2 class="section-title">N. Validasi Akhir dan Kesimpulan</h2>
+      <div class="step-card">
+        <div class="step-body">
+          <p>
+            Pemeriksaan akhir mencatat <code>flutter analyze</code> bersih (<strong><code>No issues found!</code></strong>) dan seluruh <strong>29/29 test</strong> pada <code>flutter test</code> lulus. Branch <code>praktikum9</code> bersih tanpa file database SQLite yang ikut dipublikasikan ke website.
+          </p>
+          <div class="row g-3 mt-2 mb-4">
+            <div class="col-md-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/validasi/10_01_flutter_analyze.png" alt="flutter analyze No issues found" /><figcaption><code>flutter analyze</code>: <em>No issues found!</em></figcaption></figure></div>
+            <div class="col-md-6"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/validasi/10_07_final_git_branch.png" alt="Verifikasi branch remote praktikum9" /><figcaption>Status Git branch <code>praktikum9</code>.</figcaption></figure></div>
+            <div class="col-12"><figure class="laprak9-figure"><img src="img/imglaprak/laprak_AppMob_9/validasi/10_02_flutter_test_all.png" alt="Output flutter test +29 All tests passed" /><figcaption><code>flutter test</code>: <strong>+29: All tests passed!</strong></figcaption></figure></div>
+            <div class="col-md-3 col-sm-6"><figure class="laprak9-figure mobile-shot"><img src="img/imglaprak/laprak_AppMob_9/validasi/10_03_final_home_settings.png" alt="HomePage final dark mode dan grid" /><figcaption><code>HomePage</code> final.</figcaption></figure></div>
+            <div class="col-md-3 col-sm-6"><figure class="laprak9-figure mobile-shot"><img src="img/imglaprak/laprak_AppMob_9/validasi/10_04_final_favorite_page.png" alt="FavoritePage final" /><figcaption><code>FavoritePage</code> final.</figcaption></figure></div>
+            <div class="col-md-3 col-sm-6"><figure class="laprak9-figure mobile-shot"><img src="img/imglaprak/laprak_AppMob_9/validasi/10_05_final_search_page.png" alt="SearchPage final" /><figcaption><code>SearchPage</code> final.</figcaption></figure></div>
+            <div class="col-md-3 col-sm-6"><figure class="laprak9-figure mobile-shot"><img src="img/imglaprak/laprak_AppMob_9/validasi/10_06_final_settings_page.png" alt="SettingsPage final" /><figcaption><code>SettingsPage</code> final.</figcaption></figure></div>
+          </div>
+          <div class="callout-box">
+            <h4 class="h5 fw-bold mb-2" style="color: #dbc2a6;">Kesimpulan</h4>
+            <p class="mb-2">
+              Modul 9 melengkapi aplikasi <strong>ResepKu</strong> dengan persistensi lokal yang sesuai kebutuhan data: <code>SharedPreferencesAsync</code> menangani pengaturan ringan (mode gelap, tampilan grid, dan urutan favorit) secara cepat dan dimuat sebelum <code>runApp()</code>, sementara database SQLite (<code>sqflite</code> — <code>resepku.db</code>) menyimpan daftar favorit secara terstruktur beserta JSON resep lengkap, waktu simpan, catatan pribadi, dan jumlah dimasak.
+            </p>
+            <p class="mb-0">
+              Penerapan migrasi bertahap melalui <code>onUpgrade</code> (<code>v1 → v2 → v3</code>) menjaga data pengguna lama tetap utuh tanpa perlu uninstall, sedangkan pemisahan kontrak <code>FavoriteStore</code> memungkinkan seluruh operasi CRUD, migrasi, dan widget diuji secara deterministik tanpa emulator lewat <code>MemoryFavoriteStore</code>, <code>InMemorySharedPreferencesAsync</code>, dan <code>sqflite_common_ffi</code> dengan hasil <strong>29/29 test lulus</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- O. SOURCE CODE -->
+      <h2 class="section-title">O. Source Code (Branch <code>praktikum9</code>)</h2>
+      <div class="step-card">
+        <div class="step-body">
+          <p>Seluruh kode sumber Modul 9 dan berkas dokumentasi tersedia pada repository GitHub <strong>branch <code>praktikum9</code></strong>:</p>
+          <div class="mb-3">
+            <a href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/tree/praktikum9" target="_blank" rel="noopener noreferrer" class="btn-laporan ms-0">
+              <i class="bi bi-github"></i> Buka Branch praktikum9 di GitHub
+            </a>
+          </div>
+          <div class="sub-section-title">Tautan Langsung Berkas (Branch <code>praktikum9</code>)</div>
+          <div class="source-link-grid">
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/praktikum9/pubspec.yaml" target="_blank" rel="noopener noreferrer"><i class="bi bi-file-earmark-code"></i> <span>pubspec.yaml</span></a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/praktikum9/lib/main.dart" target="_blank" rel="noopener noreferrer"><i class="bi bi-file-earmark-code"></i> <span>lib/main.dart</span></a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/praktikum9/lib/models/recipe.dart" target="_blank" rel="noopener noreferrer"><i class="bi bi-file-earmark-code"></i> <span>lib/models/recipe.dart</span></a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/praktikum9/lib/models/favorite.dart" target="_blank" rel="noopener noreferrer"><i class="bi bi-file-earmark-code"></i> <span>lib/models/favorite.dart</span></a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/praktikum9/lib/data/favorite_database.dart" target="_blank" rel="noopener noreferrer"><i class="bi bi-file-earmark-code"></i> <span>lib/data/favorite_database.dart</span></a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/praktikum9/lib/providers/settings_provider.dart" target="_blank" rel="noopener noreferrer"><i class="bi bi-file-earmark-code"></i> <span>lib/providers/settings_provider.dart</span></a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/praktikum9/lib/providers/favorite_provider.dart" target="_blank" rel="noopener noreferrer"><i class="bi bi-file-earmark-code"></i> <span>lib/providers/favorite_provider.dart</span></a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/praktikum9/lib/pages/settings_page.dart" target="_blank" rel="noopener noreferrer"><i class="bi bi-file-earmark-code"></i> <span>lib/pages/settings_page.dart</span></a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/praktikum9/lib/pages/favorite_page.dart" target="_blank" rel="noopener noreferrer"><i class="bi bi-file-earmark-code"></i> <span>lib/pages/favorite_page.dart</span></a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/praktikum9/test/fakes.dart" target="_blank" rel="noopener noreferrer"><i class="bi bi-file-earmark-code"></i> <span>test/fakes.dart</span></a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/praktikum9/test/settings_provider_test.dart" target="_blank" rel="noopener noreferrer"><i class="bi bi-file-earmark-code"></i> <span>test/settings_provider_test.dart</span></a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/praktikum9/test/favorite_database_test.dart" target="_blank" rel="noopener noreferrer"><i class="bi bi-file-earmark-code"></i> <span>test/favorite_database_test.dart</span></a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/praktikum9/test/widget_test.dart" target="_blank" rel="noopener noreferrer"><i class="bi bi-file-earmark-code"></i> <span>test/widget_test.dart</span></a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/praktikum9/docs/migrasi-database-modul9.md" target="_blank" rel="noopener noreferrer"><i class="bi bi-file-earmark-text"></i> <span>docs/migrasi-database-modul9.md</span></a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/praktikum9/docs/hasil-pengujian-modul9.md" target="_blank" rel="noopener noreferrer"><i class="bi bi-file-earmark-text"></i> <span>docs/hasil-pengujian-modul9.md</span></a>
+            <a class="source-file-link" href="https://github.com/Regi3051/2411533004_KelasB_AppMob_ResepKu/blob/praktikum9/docs/analisis-modul9.md" target="_blank" rel="noopener noreferrer"><i class="bi bi-file-earmark-text"></i> <span>docs/analisis-modul9.md</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigasi Bawah -->
+      <div class="text-center mt-4">
+        <a href="report.html" class="btn-laporan"><i class="bi bi-arrow-left"></i> Kembali ke Katalog Report</a>
+      </div>
+
+    </main>
+
+    <!-- Section Footer -->
+    <footer class="footer pb-3 text-center" style="background-color: #2b332b; border-top: 1px solid #414a37;">
+      <div class="container pt-4">
+        <div class="social-icons-footer mb-3">
+          <a href="https://www.linkedin.com/in/regi-heksa-462906320/"><i class="bi bi-linkedin" style="color: #dbc2a6;"></i></a>
+          <a href="https://github.com/Regi3051/"><i class="bi bi-github" style="color: #dbc2a6;"></i></a>
+          <a href="https://wa.me/+6281261265154"><i class="bi bi-whatsapp" style="color: #dbc2a6;"></i></a>
+          <a href="https://www.instagram.com/_kur00__/"><i class="bi bi-instagram" style="color: #dbc2a6;"></i></a>
+        </div>
+        <p style="color: #aeb4a2;"><small>© 2026 Regi Heksa Ananda. All rights reserved.</small></p>
+      </div>
+    </footer>
+    <!-- End of Section Footer -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <script src="admin_session.js"></script>
+  </body>
+</html>
